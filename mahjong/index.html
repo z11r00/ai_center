@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a0f08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>红中麻将 · 棋牌室</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="roomBg"></div>
+
+  <!-- 开始界面 -->
+  <div id="start" class="screen">
+    <div class="startBox">
+      <div class="logo">红中麻将</div>
+      <div class="sub">棋牌室 · 单机 H5</div>
+      <div class="field">
+        <label>AI 难度</label>
+        <div class="seg" id="segDiff">
+          <button data-v="0">简易</button><button data-v="1" class="on">中等</button><button data-v="2">困难</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>底分</label>
+        <div class="seg" id="segBase">
+          <button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="5">5</button>
+        </div>
+      </div>
+      <button id="btnStart" class="big">开 始 对 局</button>
+      <div class="row2">
+        <button id="btnRules0" class="ghost">玩法说明</button>
+        <button id="btnStats0" class="ghost">我的战绩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 对局界面 -->
+  <div id="game" class="screen hidden">
+    <header id="topbar">
+      <div class="tbLeft">
+        <span id="tbRound">第 1 局</span>
+        <span id="tbDealer">庄:你</span>
+        <span id="tbWall">余 112</span>
+      </div>
+      <div class="tbRight">
+        <span id="tbCoin" class="coin">1000</span>
+        <button id="btnSound" class="ico">♪</button>
+        <button id="btnRules" class="ico">?</button>
+        <button id="btnHome" class="ico">⌂</button>
+      </div>
+    </header>
+
+    <div id="table">
+      <div id="felt"></div>
+
+      <div class="seatP" id="sp2"><span class="ava">对</span><span class="nm">对家</span><span class="cn">1000</span><i class="dz hidden">庄</i></div>
+      <div class="seatP" id="sp3"><span class="ava">上</span><span class="nm">上家</span><span class="cn">1000</span><i class="dz hidden">庄</i></div>
+      <div class="seatP" id="sp1"><span class="ava">下</span><span class="nm">下家</span><span class="cn">1000</span><i class="dz hidden">庄</i></div>
+      <div class="seatP" id="sp0"><span class="ava">我</span><span class="nm">你</span><span class="cn">1000</span><i class="dz hidden">庄</i></div>
+
+      <div id="backs2" class="backs h"></div>
+      <div id="backs3" class="backs v"></div>
+      <div id="backs1" class="backs v"></div>
+
+      <div id="melds2" class="melds"></div>
+      <div id="melds3" class="melds"></div>
+      <div id="melds1" class="melds"></div>
+
+      <div id="riverBox">
+        <div id="river2" class="river rTop"></div>
+        <div id="river3" class="river rLeft"></div>
+        <div id="river1" class="river rRight"></div>
+        <div id="river0" class="river rBottom"></div>
+        <div id="lastTile"></div>
+      </div>
+
+      <div id="banner"></div>
+      <div id="diceBox" class="hidden">
+        <div id="diceTray" class="feltTray"><div id="diceWrap"></div></div>
+        <div id="diceTxt"></div>
+      </div>
+      <div id="think" class="hidden">思考中…</div>
+    </div>
+
+    <div id="melds0" class="melds mine"></div>
+    <div id="handwrap"><div id="hand0"></div></div>
+    <div id="actions"></div>
+  </div>
+
+  <!-- 结算 -->
+  <div id="settle" class="modal hidden">
+    <div class="panel">
+      <div class="pTitle" id="stTitle">胡牌</div>
+      <div id="stBody"></div>
+      <div class="row2">
+        <button id="btnNext" class="big">下一局</button>
+        <button id="btnQuit" class="ghost">回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规则 -->
+  <div id="rules" class="modal hidden">
+    <div class="panel scroll">
+      <div class="pTitle">湖南红中麻将 · 玩法</div>
+      <div class="ruleTxt">
+        <p><b>开局</b>：首局四家各掷一枚骰子，点数最大者<b>坐庄</b>(平点重掷)；庄家再掷两枚，<b>从庄家数起第 N 家</b>为开门方向(N=两骰之和)，在该家门前的牌墙数 <b>N 墩</b>，从第 N 墩起逆时针发牌。每家 6 轮各 2 张后，庄家<b>跳牌</b>补 2 张、闲家各补 1 张，庄家 14 张先打。</p>
+        <p><b>牌</b>：万/筒/条各 36 张 + 红中 4 张，共 112 张。红中为<b>癞子</b>，可代替任意牌，<b>不能打出、不能碰杠</b>。</p>
+        <p><b>动作</b>：只能碰、杠、胡，<b>不能吃</b>。胡牌优先于杠，杠优先于碰；可<b>一炮多响</b>。</p>
+        <p><b>杠</b>：明杠(直杠)放杠者付 2 倍底分；补杠(碰后摸第四张)每家付 1 倍，且可能被<b>抢杠胡</b>；暗杠每家付 2 倍。杠后从牌墙尾补牌，补牌胡为<b>杠上开花</b>。</p>
+        <p><b>胡牌</b>：4 面子 + 1 将，或七对。摸到最后一张牌胡为<b>海底捞月</b>。</p>
+        <p><b>番数</b>：平胡1 / 自摸+1 / 门清+1 / 碰碰胡+2 / 清一色+3 / 七对+3(豪华+1/四张) / 将将胡+3 / 全求人+2 / 杠上开花+2 / 抢杠+1 / 海底+1 / 天地胡8。赔付 = 底分 × 2^番（8 番封顶）。</p>
+        <p><b>赔付</b>：自摸三家均付；点炮仅点炮者付。</p>
+        <p><b>流局</b>：牌墙摸完无人胡则查大叫，未听牌者赔听牌者（按其最大番）；流局庄家连庄，胡牌者连庄。</p>
+        <p><b>将将胡</b>：全部牌（含副露）均为 2/5/8 即成。</p>
+      </div>
+      <button id="btnRulesClose" class="big">知道了</button>
+    </div>
+  </div>
+
+  <!-- 战绩 -->
+  <div id="stats" class="modal hidden">
+    <div class="panel">
+      <div class="pTitle">我的战绩</div>
+      <div id="stStats"></div>
+      <div class="row2">
+        <button id="btnStatsClose" class="big">关闭</button>
+        <button id="btnStatsReset" class="ghost">清空</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/rules.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/game.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
