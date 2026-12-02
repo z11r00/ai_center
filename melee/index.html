@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>近战格斗 · Melee</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 菜单底色层：位于 WebGL 画布之下，保证选人预览能显示出来 -->
+<div id="bgMenu"></div>
+
+<!-- Pixi 画布挂载点（WebGL 层，始终在最底） -->
+<div id="pixiHost"></div>
+
+<!-- 主页 -->
+<section class="screen on" id="scrHome">
+  <div class="homeBox">
+    <div class="logo">MELEE</div>
+    <div class="sub">Spine 横版 2D 格斗 · 单机 H5</div>
+    <button class="btn primary" id="btnStart">开始游戏</button>
+    <button class="btn ghost" id="btnHelp">操作说明</button>
+    <button class="btn ghost" id="btnSound">音效：开</button>
+    <div class="tips" id="helpBox" hidden>
+      <p><b>手机</b>：左半屏按住拖动 = 八方向移动（上下是纵深走位），右下「普攻」「大招」。</p>
+      <p><b>电脑</b>：WASD 或方向键移动，J 普攻，K 大招，P 暂停，Enter 确认。</p>
+      <p>本作没有防御和闪避，靠纵深走位躲招；命中或被打中都攒怒气，怒气满 100 放大招。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 人物选择 -->
+<section class="screen" id="scrChar">
+  <div class="head">
+    <button class="back" data-back="home">‹ 返回</button>
+    <h2>选择角色</h2>
+    <span class="step">1 / 2</span>
+  </div>
+  <div class="charWrap">
+    <div class="preview" id="charPreview"><div class="pvHint">Dante</div></div>
+    <div class="charGrid" id="charGrid"></div>
+  </div>
+  <div class="foot"><button class="btn primary" id="btnToScene">下一步</button></div>
+</section>
+
+<!-- 场景选择 -->
+<section class="screen" id="scrScene">
+  <div class="head">
+    <button class="back" data-back="char">‹ 返回</button>
+    <h2>选择场景</h2>
+    <span class="step">2 / 2</span>
+  </div>
+  <div class="sceneGrid" id="sceneGrid"></div>
+  <div class="optRow">
+    <label>AI 难度</label>
+    <div class="seg" id="segDiff">
+      <button data-v="0">简易</button><button data-v="1" class="on">中等</button><button data-v="2">困难</button>
+    </div>
+  </div>
+  <div class="foot"><button class="btn primary" id="btnFight">开始格斗</button></div>
+</section>
+
+<!-- 战斗 -->
+<section class="screen" id="scrBattle">
+  <div id="hud">
+    <div class="side left">
+      <div class="nm" id="nm1">Dante</div>
+      <div class="bar hp"><i id="hp1"></i></div>
+      <div class="bar en"><i id="en1"></i></div>
+    </div>
+    <div class="mid">
+      <div id="timer">99</div>
+      <div class="roundTxt" id="roundTxt">FIGHT</div>
+    </div>
+    <div class="side right">
+      <div class="nm" id="nm2">Dante</div>
+      <div class="bar hp"><i id="hp2"></i></div>
+      <div class="bar en"><i id="en2"></i></div>
+    </div>
+  </div>
+
+  <div class="combo" id="cmb1"></div>
+  <div class="combo right" id="cmb2"></div>
+
+  <button id="btnPause">❙❙</button>
+
+  <div id="padZone">
+    <div id="stick"><i id="knob"></i></div>
+    <div class="padHint">移动 / 纵深</div>
+  </div>
+
+  <div id="btns">
+    <button class="skill big" id="btnSp"><b>大招</b><small>K</small></button>
+    <button class="skill atk" id="btnAtk"><b>普攻</b><small>J</small></button>
+  </div>
+</section>
+
+<!-- 覆盖层 -->
+<div class="overlay" id="ovPause">
+  <div class="panel">
+    <h3>已暂停</h3>
+    <button class="btn primary" id="btnResume">继续战斗</button>
+    <button class="btn ghost" id="btnQuit">退出到主页</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovResult">
+  <div class="panel">
+    <h3 id="resTitle">胜利</h3>
+    <p id="resDetail"></p>
+    <button class="btn primary" id="btnAgain">再来一局</button>
+    <button class="btn ghost" id="btnToChar">换个角色</button>
+    <button class="btn ghost" id="btnHome">回主页</button>
+  </div>
+</div>
+
+<div class="overlay" id="ovLoad">
+  <div class="panel"><div class="spin"></div><p id="loadTxt">加载资源中…</p></div>
+</div>
+
+<div class="overlay" id="ovRotate"><div class="phone"></div><p>请横屏体验 · Rotate to landscape</p></div>
+
+<script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7427096263e5395246ffa2aa60b9664b";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script>
+<script src="libs/pixi.min.js"></script>
+<script src="libs/pixi-spine.js"></script>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/actor.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

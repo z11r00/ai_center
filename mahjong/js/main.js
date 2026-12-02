@@ -94,7 +94,8 @@
     if (S.enabled()) S.click();
   };
   $('btnRules').onclick = $('btnRules0').onclick = function () { S.click(); $('rules').classList.remove('hidden'); };
-  $('btnRulesClose').onclick = function () { S.click(); $('rules').classList.add('hidden'); };
+  var closeRules = function () { S.click(); $('rules').classList.add('hidden'); };
+  $('btnRulesClose').onclick = $('btnRulesX').onclick = closeRules;
   $('btnStats0').onclick = function () { S.click(); UI.showStats(); };
   $('btnStatsClose').onclick = function () { S.click(); $('stats').classList.add('hidden'); };
   $('btnStatsReset').onclick = function () { S.click(); localStorage.removeItem('mj_stats'); UI.showStats(); };

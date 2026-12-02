@@ -205,15 +205,25 @@ body {
 /* ---------- 弹窗 ---------- */
 .modal { position: fixed; inset: 0; background: rgba(6,3,1,.72); display: flex; align-items: center; justify-content: center; z-index: 20; }
 .panel {
+  position: relative;
   width: min(90vw, 400px); max-height: 84vh; padding: 20px 18px;
   background: linear-gradient(165deg, rgba(48,28,13,.97), rgba(22,12,5,.98));
   border: 1px solid var(--gold2); border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0,0,0,.7);
   display: flex; flex-direction: column; gap: 12px;
 }
-.panel.scroll { overflow-y: auto; }
+/* 只滚正文，标题与关闭按钮始终留在面板内（矮屏也不会把按钮顶出屏幕） */
+.panel.scroll { overflow: hidden; }
+.panel.scroll .big { flex: none; }
+.px {
+  position: absolute; top: 6px; right: 8px; width: 30px; height: 30px;
+  font-size: 20px; line-height: 1; color: var(--gold);
+  background: transparent; border: 1px solid rgba(232,200,122,.4); border-radius: 50%;
+}
+.px:active { background: rgba(232,200,122,.18); }
 .pTitle { text-align: center; font-size: 22px; letter-spacing: 6px; color: var(--gold); font-family: "STKaiti", "KaiTi", serif; }
 .ruleTxt { font-size: 13px; line-height: 1.75; color: #e6d3ab; }
+.panel.scroll .ruleTxt { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 4px; }
 .ruleTxt p { margin-bottom: 8px; }
 .ruleTxt b { color: #ffd97a; }
 #stBody { font-size: 13px; line-height: 1.7; }

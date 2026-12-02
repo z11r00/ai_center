@@ -67,9 +67,28 @@
   <div id="empty" class="empty" hidden>没有匹配的项目</div>
 </div>
 
+<script>var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7427096263e5395246ffa2aa60b9664b";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script>
+
 <script>
 // 新增项目：往这里加一条即可（path 为相对本文件的目录）
 const PROJECTS = [
+  {
+    path: 'melee',
+    name: 'MELEE · 横版格斗',
+    desc: 'Spine 骨骼动画横版 2D 格斗，触屏摇杆 + 键盘双操作，三段普攻、怒气大招与三档 AI。',
+    tags: ['H5 游戏', 'PixiJS', 'Spine'],
+    cover: 'melee/assets/scenes/scene_cathedral.jpg'
+  },
   {
     path: 'mahjong',
     name: '红中麻将 · 棋牌室',

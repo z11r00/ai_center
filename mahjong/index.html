@@ -105,6 +105,7 @@
   <!-- 规则 -->
   <div id="rules" class="modal hidden">
     <div class="panel scroll">
+      <button id="btnRulesX" class="px" aria-label="关闭">×</button>
       <div class="pTitle">湖南红中麻将 · 玩法</div>
       <div class="ruleTxt">
         <p><b>开局</b>：首局四家各掷一枚骰子，点数最大者<b>坐庄</b>(平点重掷)；庄家再掷两枚，<b>从庄家数起第 N 家</b>为开门方向(N=两骰之和)，在该家门前的牌墙数 <b>N 墩</b>，从第 N 墩起逆时针发牌。每家 6 轮各 2 张后，庄家<b>跳牌</b>补 2 张、闲家各补 1 张，庄家 14 张先打。</p>
@@ -133,7 +134,18 @@
     </div>
   </div>
 </div>
-
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?7427096263e5395246ffa2aa60b9664b";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+btf.addGlobalFn('pjaxComplete', () => {
+  _hmt.push(['_trackPageview',window.location.pathname])
+}, 'baidu_analytics')
+</script>
 <script src="js/rules.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/game.js"></script>

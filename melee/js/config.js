@@ -1,0 +1,97 @@
+/* ============================================================
+ * 近战格斗 · 配置表
+ * ------------------------------------------------------------
+ * 加新角色：
+ *   1) 把 spine 资源放到 assets/<Name>/ 下（.atlas + .json + png）
+ *   2) 在 CHARS 里追加一条，填 spine 路径、anims 动作名、数值
+ *   3) unlocked: true 即出现在选人页
+ * 动作名要和 spine json 里 animations 的 key 一致；缺 hit/ko 动作时
+ * 引擎会用程序化位移与闪白代替（见 actor.js / battle.js）。
+ * ============================================================ */
+(function (W) {
+  'use strict';
+  var M = W.MELEE = W.MELEE || {};
+
+  /* 虚拟舞台：所有战斗数值都用这套坐标，再按屏幕尺寸缩放 */
+  M.CFG = {
+    VH: 540,              // 虚拟高度，宽度按屏幕比例换算
+    GROUND_FAR: 432,      // 纵深最远的地面线（虚拟 y）
+    DEPTH: 74,            // 纵深可移动范围（0=远，74=近）
+    DEPTH_HIT: 32,        // 命中的纵深容差
+    ASSIST: 52,           // 起手时向对手纵深吸附的最大泳道差
+    WORLD_W: 1500,        // 战场世界宽度，镜头在其中平移
+    X_MIN: 130, X_MAX: 1370,
+    PUSH: 96,             // 两人重叠时互相推开的间距
+    HP: 1000,
+    ROUND_TIME: 99,
+    ENERGY_MAX: 100,
+    ENERGY_ON_HIT: 15,    // 打中人攒的怒气
+    ENERGY_ON_HURT: 9,    // 被打攒的怒气
+    ENERGY_START: 20,
+    COMBO_WINDOW: 1.1,    // 连击计数窗口（秒）
+    DMG_SCALE: [1, .88, .74, .6] // 连段伤害递减
+  };
+
+  /* 招式帧数据：dur 是实际播放时长（秒），动画会按此自动调速；
+   * hits[i] = {at, to, dmg, range, kb, hs} 命中窗口（秒，相对起手） */
+  M.MOVES = {
+    /* 三段普攻，越到后面伤害低但击退大 */
+    atk: [
+      { dur: .62, hits: [{ at: .17, to: .32, dmg: 58, range: 168, kb: 54, hs: .07 }], lunge: 46, chainAfter: .30 },
+      { dur: .58, hits: [{ at: .15, to: .28, dmg: 50, range: 162, kb: 48, hs: .07 }], lunge: 58, chainAfter: .28 },
+      { dur: .78, hits: [{ at: .22, to: .40, dmg: 74, range: 178, kb: 132, hs: .12 }], lunge: 74, chainAfter: .99 }
+    ],
+    /* 大招：三段判定 + 收尾强击退 */
+    sp: {
+      dur: 1.55,
+      hits: [
+        { at: .34, to: .50, dmg: 55, range: 205, kb: 40, hs: .06 },
+        { at: .58, to: .74, dmg: 55, range: 210, kb: 40, hs: .06 },
+        { at: .84, to: 1.04, dmg: 128, range: 232, kb: 210, hs: .16 }
+      ],
+      lunge: 120, cost: 100
+    }
+  };
+
+  M.CHARS = [
+    {
+      id: 'dante',
+      name: 'Dante',
+      title: '半魔 · 大剑',
+      unlocked: true,
+      spine: 'assets/Dante/xiaowang.json',
+      anims: { idle: 'idle_r', walk: 'walk_r', attack: 'attack_r', special: 'dazhao_r' },
+      faceDefault: 1,      // 资源本身朝右；face=1 朝右、-1 朝左
+      speed: 275,          // 横向速度（虚拟 px/s）
+      depthSpeed: 92,      // 纵深速度
+      height: 236,         // 角色在虚拟舞台上的目标身高（px）
+      weight: 1,           // 越大越不容易被击退
+      tint: 0xe0453c,
+      /* 资源实测锚点修正：dx 水平、dy 脚底相对包围盒底部 */
+      anchorFix: { dx: 0, dy: 0 },
+      /* 测量包围盒时跳过的槽位（这套 spine 自带地面贴花，会干扰脚底定位） */
+      boundsIgnore: '^(dimian|eye_zun)'
+    },
+    { id: 'verga', name: 'Vergil', title: '待解锁', unlocked: false, placeholder: true },
+    { id: 'nero', name: 'Nero', title: '待解锁', unlocked: false, placeholder: true }
+  ];
+
+  M.SCENES = [
+    { id: 'cathedral', name: '废墟教堂', img: 'assets/scenes/scene_cathedral.jpg', tint: 0x2a3550, fog: .18 },
+    { id: 'rooftop', name: '霓虹天台', img: 'assets/scenes/scene_rooftop.jpg', tint: 0x1b2a3a, fog: .12 },
+    { id: 'lock3', name: '敬请期待', locked: true }
+  ];
+
+  M.DIFFS = [
+    { name: '简易', react: .34, aggro: .32, combo: .25, spUse: .35, mistake: .35 },
+    { name: '中等', react: .19, aggro: .58, combo: .55, spUse: .7, mistake: .16 },
+    { name: '困难', react: .10, aggro: .82, combo: .85, spUse: .95, mistake: .05 }
+  ];
+
+  M.UTIL = {
+    clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
+    lerp: function (a, b, t) { return a + (b - a) * t; },
+    rand: function (a, b) { return a + Math.random() * (b - a); },
+    pick: function (arr) { return arr[(Math.random() * arr.length) | 0]; }
+  };
+})(window);
