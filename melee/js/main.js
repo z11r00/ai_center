@@ -57,7 +57,7 @@
 
   function placeOne(actor, box) {
     if (!actor) return;
-    actor.fit(Math.max(60, box.height * .76));     // 与对战同比例，兵器越界只是两把武器交错
+    actor.fit(Math.max(60, box.height * .38));     // 对峙台只要半个身位的大小，留白给兵器交错
     var b = boxFor(actor);
     actor.node.x = box.left + box.width / 2 - (b ? b.x + b.w / 2 : 0);
     actor.node.y = box.top + box.height * .95;
