@@ -50,6 +50,7 @@ async function main() {
     await send('Page.enable');
     await send('Runtime.enable');
     await send('Emulation.setDeviceMetricsOverride', { width: vw, height: vh, deviceScaleFactor: 1, mobile: true });
+    if (process.env.TOUCH) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
     await send('Page.navigate', { url });
     await sleep(wait);
     if (preExpr) { await send('Runtime.evaluate', { expression: inline(preExpr), returnByValue: true }); await sleep(parseInt(process.env.POST || '1200', 10)); }

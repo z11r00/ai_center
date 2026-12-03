@@ -13,7 +13,7 @@
     app = new PIXI.Application({
       backgroundAlpha: 0, antialias: true, autoDensity: true,
       resolution: Math.min(W.devicePixelRatio || 1, 2),
-      resizeTo: W
+      width: M.Orient.w(), height: M.Orient.h()
     });
     $('pixiHost').appendChild(app.view);
     M.Battle.attach(app);
@@ -25,17 +25,21 @@
       if (screen === 'battle') M.Battle.update(dt);
       else if (screen === 'char' && preview) preview.update(dt);
     });
-    W.addEventListener('resize', function () {
-      M.Battle.resize(app.renderer.width / app.renderer.resolution, app.renderer.height / app.renderer.resolution);
-      if (screen === 'char') placePreview();
-    });
-    M.Battle.resize(app.screen.width, app.screen.height);
+    M.Orient.init(fitView);
+  }
+
+  function fitView() {
+    if (!app) return;
+    var w = M.Orient.w(), h = M.Orient.h();
+    app.renderer.resize(w, h);
+    M.Battle.resize(w, h);
+    if (screen === 'char') placePreview();
   }
 
   /* ---------- 选人预览 ---------- */
   function placePreview() {
     if (!preview) return;
-    var r = previewBox.getBoundingClientRect();
+    var r = M.Orient.rect(previewBox.getBoundingClientRect());
     preview.fit(Math.max(80, r.height * .88));
     preview.node.x = r.left + r.width / 2;
     preview.node.y = r.top + r.height * .95;

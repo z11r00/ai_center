@@ -25,9 +25,9 @@
     setKnob(0, 0);
   }
 
-  /* 摇杆中心跟随首次触摸位置，方便拇指不在原位时直接按 */
+  /* 摇杆中心跟随首次触摸位置，方便拇指不在原位时直接按（入参为逻辑坐标） */
   function placeStick(x, y) {
-    var w = W.innerWidth, h = W.innerHeight;
+    var w = M.Orient.w(), h = M.Orient.h();
     x = Math.max(R + 12, Math.min(w * .42, x));
     y = Math.max(h * .38, Math.min(h - R - 16, y));
     els.zone.style.left = (x - R) + 'px';
@@ -43,15 +43,17 @@
     if (t && (t === els.sp || els.sp.contains(t))) { press('sp'); e.preventDefault(); return; }
     if (t && t.closest && t.closest('#btnPause')) return;
     if (stick.active) return;
-    if (e.clientX > W.innerWidth * .5) return;          // 右半屏留给技能键
+    var p = M.Orient.point(e);
+    if (p.x > M.Orient.w() * .5) return;                 // 右半屏留给技能键
     stick.active = true; stick.id = e.pointerId;
-    placeStick(e.clientX, e.clientY);
-    moveStick(e.clientX, e.clientY);
+    placeStick(p.x, p.y);
+    moveStick(p.x, p.y);
     e.preventDefault();
   }
   function onMove(e) {
     if (!stick.active || e.pointerId !== stick.id) return;
-    moveStick(e.clientX, e.clientY);
+    var p = M.Orient.point(e);
+    moveStick(p.x, p.y);
     e.preventDefault();
   }
   function onUp(e) {
