@@ -2,8 +2,10 @@
 (function (W) {
   'use strict';
   var M = W.MELEE, U = M.UTIL;
-  var app = null, screen = 'home', preview = null, previewBox = null;
-  var sel = { char: M.CHARS[0], scene: M.SCENES[0], diff: 1 };
+  var app = null, screen = 'home', preview = null, cpuPreview = null, previewBox = null;
+  var pvLayer = null, pvMask = null;
+  var cpuShown = false;
+  var sel = { char: M.CHARS[0], cpu: null, picked: false, scene: M.SCENES[0], diff: 1 };
   var paused = false;
 
   function $(id) { return document.getElementById(id); }
@@ -17,13 +19,21 @@
     });
     $('pixiHost').appendChild(app.view);
     M.Battle.attach(app);
+    /* 预览模型画在全屏 canvas 上，不遮一下兵器会盖住右边的卡片 */
+    pvLayer = new PIXI.Container();
+    pvMask = new PIXI.Graphics();
+    pvLayer.mask = pvMask;
+    app.stage.addChild(pvLayer);
     var last = 0;
     app.ticker.add(function () {
       var now = W.performance && performance.now ? performance.now() : +new Date();
       var dt = last ? Math.min(.05, (now - last) / 1000) : .016;
       last = now;
       if (screen === 'battle') M.Battle.update(dt);
-      else if (screen === 'char' && preview) preview.update(dt);
+      else if (screen === 'char') {
+        if (preview) preview.update(dt);
+        if (cpuPreview) cpuPreview.update(dt);
+      }
     });
     M.Orient.init(fitView);
   }
@@ -37,27 +47,54 @@
   }
 
   /* ---------- 选人预览 ---------- */
+  /* 翻转层是镜像的，visualBox 给的是未翻转的节点坐标，朝左时要按原点取反 */
+  function boxFor(actor) {
+    var b = actor.visualBox();
+    if (!b) return null;
+    if (actor.face > 0) return b;
+    return { x: -(b.x + b.w), y: b.y, w: b.w, h: b.h };
+  }
+
+  function placeOne(actor, box) {
+    if (!actor) return;
+    actor.fit(Math.max(60, box.height * .76));     // 与对战同比例，兵器越界只是两把武器交错
+    var b = boxFor(actor);
+    actor.node.x = box.left + box.width / 2 - (b ? b.x + b.w / 2 : 0);
+    actor.node.y = box.top + box.height * .95;
+  }
+
   function placePreview() {
-    if (!preview) return;
+    if (!previewBox) return;
     var r = M.Orient.rect(previewBox.getBoundingClientRect());
-    var h = Math.max(80, r.height * .88);
-    var b = preview.visualBox();
-    if (b && b.w) h = Math.min(h, r.width * .94 * b.h / b.w);   // 兵器宽的角色按框宽收
-    preview.fit(h);
-    b = preview.visualBox();
-    preview.node.x = r.left + r.width / 2 - (b ? b.x + b.w / 2 : 0);
-    preview.node.y = r.top + r.height * .95;
+    pvMask.clear().beginFill(0xffffff).drawRect(r.left + 2, r.top + 2, r.width - 4, r.height - 4).endFill();
+    var half = r.width / 2;
+    placeOne(preview, { left: r.left, top: r.top, width: half, height: r.height });
+    placeOne(cpuPreview, { left: r.left + half, top: r.top, width: half, height: r.height });
+  }
+
+  var pvOwner = { t: 0 }, cpuOwner = { t: 0 };
+
+  function mountPreview(char, face, owner, done) {
+    var t = ++owner.t;
+    M.loadCharData(char).then(function (assets) {
+      /* 连点时旧的回包要作废，否则台上会留一个没人管的模型 */
+      if (screen !== 'char' || owner.t !== t) return;
+      var actor = new M.Actor(char, assets.data, assets.effect);
+      actor.setFace(face);
+      pvLayer.addChild(actor.node);
+      done(actor);
+      placePreview();
+    })['catch'](function (e) { console.warn('预览加载失败', e); });
   }
 
   function setPreview(char) {
     if (preview) { preview.destroy(); preview = null; }
-    M.loadCharData(char).then(function (assets) {
-      if (screen !== 'char') return;
-      preview = new M.Actor(char, assets.data, assets.effect);
-      preview.setFace(1);
-      app.stage.addChild(preview.node);
-      placePreview();
-    })['catch'](function (e) { console.warn('预览加载失败', e); });
+    mountPreview(char, 1, pvOwner, function (a) { preview = a; });
+  }
+
+  function setCpuPreview(char) {
+    if (cpuPreview) { cpuPreview.destroy(); cpuPreview = null; }
+    mountPreview(char, -1, cpuOwner, function (a) { cpuPreview = a; });
   }
 
   /* ---------- 屏幕路由 ---------- */
@@ -68,8 +105,17 @@
     });
     M.Input.enable(name === 'battle' && !paused);
     document.body.classList.toggle('fight', name === 'battle');
-    if (name !== 'char' && preview) { preview.destroy(); preview = null; }
-    if (name === 'char') { previewBox = $('charPreview'); setPreview(sel.char); }
+    if (name !== 'char') {
+      if (preview) { preview.destroy(); preview = null; }
+      if (cpuPreview) { cpuPreview.destroy(); cpuPreview = null; }
+    }
+    if (name === 'char') {
+      previewBox = $('charPreview');
+      cpuShown = false;
+      previewBox.classList.remove('versus');
+      setPreview(sel.char);
+      if (sel.picked) revealCpu();                   // 从场景页返回时对手不必再选一次
+    }
     M.Sound.resume();
   }
 
@@ -81,8 +127,14 @@
   /* ---------- 角色卡 ---------- */
   var KEYS = ['1', '2', '3'];
 
+  var pinnedCpu = null;
+
   function buildChars() {
     var g = $('charGrid');
+    sel.cpu = pinnedCpu || U.pick(M.CHARS.filter(function (c) { return c.unlocked; }));
+    sel.picked = false;
+    cpuShown = false;
+    $('pv1').textContent = sel.char.name;
     g.innerHTML = '';
     M.CHARS.forEach(function (c) {
       var d = document.createElement('div');
@@ -96,10 +148,12 @@
           '<div class="stat"><span>大招</span><span>' + (c.spells || []).length + ' 段</span></div>';
         d.onclick = function () {
           sel.char = c;
+          sel.picked = true;
           g.querySelectorAll('.card').forEach(function (e) { e.classList.remove('on'); });
           d.classList.add('on');
-          $('charPreview').querySelector('.pvHint').textContent = c.name;
+          $('pv1').textContent = c.name;
           setPreview(c);
+          revealCpu();
           M.Sound.ui();
         };
       } else {
@@ -107,6 +161,15 @@
       }
       g.appendChild(d);
     });
+  }
+
+  /* 玩家选完之后才亮出 CPU 抽中的对手 */
+  function revealCpu() {
+    if (cpuShown || !sel.cpu) return;
+    cpuShown = true;
+    $('pv2').textContent = sel.cpu.name;
+    previewBox.classList.add('versus');
+    setCpuPreview(sel.cpu);
   }
 
   /* ---------- 场景卡 ---------- */
@@ -146,10 +209,11 @@
   }
 
   function startFight() {
+    var cpu = sel.cpu || sel.char;
     buildSpellBtns(sel.char);
-    loadOverlay(true, '加载 ' + sel.char.name + ' 与场景资源…');
+    loadOverlay(true, '加载 ' + (cpu === sel.char ? sel.char.name : sel.char.name + ' / ' + cpu.name) + ' 与场景资源…');
     M.Battle.start({
-      char: sel.char, scene: sel.scene, diff: sel.diff,
+      char: sel.char, cpu: cpu, scene: sel.scene, diff: sel.diff,
       onEnd: function (res) {
         loadOverlay(false);
         var win = res.result === 'win';
@@ -223,13 +287,15 @@
     M.Input.init();
     bind();
     show('home');
-    /* 调试直达：?screen=char|scene|battle&char=kate&diff=2 */
+    /* 调试直达：?screen=char|scene|battle&char=kate&cpu=dante&diff=2 */
     var q = new URLSearchParams(W.location.search);
-    var cid = q.get('char');
-    if (cid) {
-      var c = M.CHARS.filter(function (x) { return x.id === cid && x.unlocked; })[0];
-      if (c) sel.char = c;
+    function findChar(id) {
+      return M.CHARS.filter(function (x) { return x.id === id && x.unlocked; })[0];
     }
+    var cid = q.get('char');
+    if (cid) { var c = findChar(cid); if (c) sel.char = c; }
+    var uid = q.get('cpu');
+    if (uid) pinnedCpu = findChar(uid) || null;
     if (q.get('diff') != null && M.DIFFS[+q.get('diff')]) sel.diff = +q.get('diff');
     var jump = q.get('screen');
     if (jump === 'battle') { buildChars(); buildScenes(); startFight(); }
@@ -241,6 +307,7 @@
     stage: function () { return app ? app.stage : null; },
     app: function () { return app; },
     preview: function () { return preview; },
+    cpuPreview: function () { return cpuPreview; },
     sel: sel
   };
 })(window);

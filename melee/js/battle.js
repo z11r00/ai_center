@@ -42,22 +42,24 @@
 
   /* ---------- 回合会话 ---------- */
   B.start = function (opts) {
-    /* opts: {char, scene, diff, onEnd} */
-    return M.loadCharData(opts.char).then(function (assets) {
+    /* opts: {char, cpu, scene, diff, onEnd}；cpu 省略时按镜像对局处理 */
+    var cpu = opts.cpu || opts.char;
+    return Promise.all([M.loadCharData(opts.char), M.loadCharData(cpu)]).then(function (rs) {
+      var assets = rs[0], cpuAssets = rs[1];
       B.destroy();
       st = {
         opts: opts, phase: 'intro', phaseT: 0, time: C.ROUND_TIME,
         hitstop: 0, shake: 0, shakeT: 0, zoom: 1, zoomT: 1, slow: 1,
         cam: { x: C.WORLD_W / 2 }, scene: opts.scene, assets: assets,
         fighters: [mkFighter(opts.char, assets, 0, M.Input),
-                   mkFighter(opts.char, assets, 1, new M.AI(opts.diff))]
+                   mkFighter(cpu, cpuAssets, 1, new M.AI(opts.diff))]
       };
       st.bg = PIXI.Sprite.from(opts.scene.img);
       st.bg.anchor.set(.5);
       lay.bg.addChild(st.bg);
       layoutBg();
       hud.nm1.textContent = opts.char.name + ' (1P)';
-      hud.nm2.textContent = opts.char.name + ' (CPU)';
+      hud.nm2.textContent = cpu.name + ' (CPU)';
       setBar('hp', 0, 1); setBar('hp', 1, 1); setBar('en', 0, C.ENERGY_START / C.ENERGY_MAX);
       setBar('en', 1, C.ENERGY_START / C.ENERGY_MAX);
       hud.roundTxt.textContent = 'READY';
@@ -308,9 +310,8 @@
       f.actor.play('idle', true);
       f.actor.timeScale = 1;
     }
-    /* 非出招中始终朝向对手 */
-    var o = other(f);
-    f.face = o.x >= f.x ? 1 : -1;
+    /* 朝向跟着左右操作走（清版动作的做法）：静止时保持上一个朝向，进场默认朝右 */
+    if (mx < -.08) f.face = -1; else if (mx > .08) f.face = 1;
 
     /* 多段大招：按下的那一列里，怒气够的最先起手 */
     var spIdx = -1;
