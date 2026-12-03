@@ -47,11 +47,11 @@
   }
 
   /* ---------- 选人预览 ---------- */
-  /* 翻转层是镜像的，visualBox 给的是未翻转的节点坐标，朝左时要按原点取反 */
+  /* 翻转层是镜像的，visualBox 给的是未翻转的节点坐标，渲染朝左时要按原点取反 */
   function boxFor(actor) {
     var b = actor.visualBox();
     if (!b) return null;
-    if (actor.face > 0) return b;
+    if (actor.flip.scale.x > 0) return b;
     return { x: -(b.x + b.w), y: b.y, w: b.w, h: b.h };
   }
 

@@ -90,7 +90,7 @@
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
         hurt: 'hit', ko: 'death'
       },
-      faceDefault: 1,
+      faceDefault: -1,      // 资源本身朝左：挥剑方向与飞剑特效都指向 -x
       speed: 292,
       depthSpeed: 104,
       height: 232,
@@ -98,15 +98,16 @@
       tint: 0x6fd0ff,
       stars: ['★★★', '★★★★'],
       anchorFix: { dx: 0, dy: 0 },
-      boundsIgnore: '^eff_shadow',
-      /* 招式帧数据全部按 tools/merged_curve.js 的实测前伸标定：
-       * 主体与特效同速推进，range 取「兵器前伸 + 对手半身(约 66)」并留一点余量。
-       * 旋刃 35%~77% 飞剑在前，裂风有两个前伸峰（13%~30% 风刃、63%~80% 挥扫），
-       * 终焉是贴身气场（前伸只到 37），所以判定收得很短，靠 lunge 冲脸。 */
+      boundsIgnore: '^(eff_shadow|W_|propeller|pin)',
+      /* 招式帧数据按 tools/kate_curve.js 的实测前伸标定（镜像后：前伸 = -x）。
+       * 平A 举剑蓄力到 35% 才向前挥（37.5% 前伸冲到 370，之后保持 277），
+       * 所以三段判定都放在 38%~62%，range 仍取保守值，别让这把长刀比 Dante 还手长。
+       * 旋刃 27%~57% 刀身在前、62% 后飞剑离手；裂风有两个前伸峰（12%、27%）与 77% 后的回扫；
+       * 终焉前 32% 只是抬手（前伸 150），52% 之后气场撑到 577，靠 lunge 冲脸。 */
       atk: [
-        { dur: .58, hits: [{ at: .05, to: .19, dmg: 58, range: 158, kb: 54, hs: .07 }], lunge: 46, chainAfter: .30 },
-        { dur: .54, hits: [{ at: .05, to: .17, dmg: 50, range: 152, kb: 48, hs: .07 }], lunge: 58, chainAfter: .28 },
-        { dur: .72, hits: [{ at: .07, to: .23, dmg: 74, range: 166, kb: 132, hs: .12 }], lunge: 74, chainAfter: .99 }
+        { dur: .58, hits: [{ at: .22, to: .35, dmg: 58, range: 158, kb: 54, hs: .07 }], lunge: 46, chainAfter: .38 },
+        { dur: .54, hits: [{ at: .20, to: .33, dmg: 50, range: 152, kb: 48, hs: .07 }], lunge: 58, chainAfter: .36 },
+        { dur: .72, hits: [{ at: .27, to: .44, dmg: 74, range: 166, kb: 132, hs: .12 }], lunge: 74, chainAfter: .99 }
       ],
       spells: [
         {
