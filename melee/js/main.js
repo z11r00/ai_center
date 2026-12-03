@@ -40,16 +40,20 @@
   function placePreview() {
     if (!preview) return;
     var r = M.Orient.rect(previewBox.getBoundingClientRect());
-    preview.fit(Math.max(80, r.height * .88));
-    preview.node.x = r.left + r.width / 2;
+    var h = Math.max(80, r.height * .88);
+    var b = preview.visualBox();
+    if (b && b.w) h = Math.min(h, r.width * .94 * b.h / b.w);   // 兵器宽的角色按框宽收
+    preview.fit(h);
+    b = preview.visualBox();
+    preview.node.x = r.left + r.width / 2 - (b ? b.x + b.w / 2 : 0);
     preview.node.y = r.top + r.height * .95;
   }
 
   function setPreview(char) {
     if (preview) { preview.destroy(); preview = null; }
-    M.loadSpineData(char).then(function (data) {
+    M.loadCharData(char).then(function (assets) {
       if (screen !== 'char') return;
-      preview = new M.Actor(char, data);
+      preview = new M.Actor(char, assets.data, assets.effect);
       preview.setFace(1);
       app.stage.addChild(preview.node);
       placePreview();
@@ -75,6 +79,8 @@
   }
 
   /* ---------- 角色卡 ---------- */
+  var KEYS = ['1', '2', '3'];
+
   function buildChars() {
     var g = $('charGrid');
     g.innerHTML = '';
@@ -82,10 +88,12 @@
       var d = document.createElement('div');
       d.className = 'card' + (c.unlocked ? '' : ' lock') + (c === sel.char ? ' on' : '');
       if (c.unlocked) {
+        var st = c.stars || ['★★★★', '★★★'];
         d.innerHTML = '<div class="cname">' + c.name + '</div><div class="ctitle">' + c.title + '</div>' +
-          '<div class="stat"><span>攻击</span><span>★★★★</span></div>' +
-          '<div class="stat"><span>速度</span><span>★★★</span></div>' +
-          '<div class="stat"><span>体力</span><span>' + M.CFG.HP + '</span></div>';
+          '<div class="stat"><span>攻击</span><span>' + st[0] + '</span></div>' +
+          '<div class="stat"><span>速度</span><span>' + st[1] + '</span></div>' +
+          '<div class="stat"><span>体力</span><span>' + M.CFG.HP + '</span></div>' +
+          '<div class="stat"><span>大招</span><span>' + (c.spells || []).length + ' 段</span></div>';
         d.onclick = function () {
           sel.char = c;
           g.querySelectorAll('.card').forEach(function (e) { e.classList.remove('on'); });
@@ -124,7 +132,21 @@
   }
 
   /* ---------- 战斗 ---------- */
+  function buildSpellBtns(char) {
+    var box = $('spellBtns'), list = char.spells || [];
+    box.innerHTML = '';
+    list.forEach(function (sp, i) {
+      var b = document.createElement('button');
+      b.className = 'skill sp sp' + (i + 1);
+      b.dataset.sp = i;
+      b.innerHTML = '<b>' + sp.name + '</b><small>' + (KEYS[i] || '') + ' · ' + sp.cost + '</small>';
+      box.appendChild(b);
+    });
+    M.Input.setSpellSlots(list.length);
+  }
+
   function startFight() {
+    buildSpellBtns(sel.char);
     loadOverlay(true, '加载 ' + sel.char.name + ' 与场景资源…');
     M.Battle.start({
       char: sel.char, scene: sel.scene, diff: sel.diff,
@@ -201,8 +223,15 @@
     M.Input.init();
     bind();
     show('home');
-    /* 调试直达：?screen=char|scene|battle */
-    var jump = new URLSearchParams(W.location.search).get('screen');
+    /* 调试直达：?screen=char|scene|battle&char=kate&diff=2 */
+    var q = new URLSearchParams(W.location.search);
+    var cid = q.get('char');
+    if (cid) {
+      var c = M.CHARS.filter(function (x) { return x.id === cid && x.unlocked; })[0];
+      if (c) sel.char = c;
+    }
+    if (q.get('diff') != null && M.DIFFS[+q.get('diff')]) sel.diff = +q.get('diff');
+    var jump = q.get('screen');
     if (jump === 'battle') { buildChars(); buildScenes(); startFight(); }
     else if (jump === 'char') { buildChars(); show('char'); }
     else if (jump === 'scene') { buildScenes(); show('scene'); }

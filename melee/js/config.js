@@ -29,28 +29,20 @@
     ENERGY_ON_HURT: 9,    // 被打攒的怒气
     ENERGY_START: 20,
     COMBO_WINDOW: 1.1,    // 连击计数窗口（秒）
+    SPELL_MAX: 3,         // 最多几个大招按钮（角色 spells 长度上限）
     DMG_SCALE: [1, .88, .74, .6] // 连段伤害递减
   };
 
   /* 招式帧数据：dur 是实际播放时长（秒），动画会按此自动调速；
-   * hits[i] = {at, to, dmg, range, kb, hs} 命中窗口（秒，相对起手） */
+   * hits[i] = {at, to, dmg, range, kb, hs} 命中窗口（秒，相对起手）
+   * 普攻三段链所有角色共用，大招按角色配置（见 CHARS[].spells） */
   M.MOVES = {
     /* 三段普攻，越到后面伤害低但击退大 */
     atk: [
       { dur: .62, hits: [{ at: .17, to: .32, dmg: 58, range: 168, kb: 54, hs: .07 }], lunge: 46, chainAfter: .30 },
       { dur: .58, hits: [{ at: .15, to: .28, dmg: 50, range: 162, kb: 48, hs: .07 }], lunge: 58, chainAfter: .28 },
       { dur: .78, hits: [{ at: .22, to: .40, dmg: 74, range: 178, kb: 132, hs: .12 }], lunge: 74, chainAfter: .99 }
-    ],
-    /* 大招：三段判定 + 收尾强击退 */
-    sp: {
-      dur: 1.55,
-      hits: [
-        { at: .34, to: .50, dmg: 55, range: 205, kb: 40, hs: .06 },
-        { at: .58, to: .74, dmg: 55, range: 210, kb: 40, hs: .06 },
-        { at: .84, to: 1.04, dmg: 128, range: 232, kb: 210, hs: .16 }
-      ],
-      lunge: 120, cost: 100
-    }
+    ]
   };
 
   M.CHARS = [
@@ -60,17 +52,87 @@
       title: '半魔 · 大剑',
       unlocked: true,
       spine: 'assets/Dante/xiaowang.json',
-      anims: { idle: 'idle_r', walk: 'walk_r', attack: 'attack_r', special: 'dazhao_r' },
+      anims: { idle: 'idle_r', walk: 'walk_r', attack: 'attack_r', sp1: 'dazhao_r', hurt: '', ko: '' },
       faceDefault: 1,      // 资源本身朝右；face=1 朝右、-1 朝左
       speed: 275,          // 横向速度（虚拟 px/s）
       depthSpeed: 92,      // 纵深速度
       height: 236,         // 角色在虚拟舞台上的目标身高（px）
       weight: 1,           // 越大越不容易被击退
       tint: 0xe0453c,
+      stars: ['★★★★', '★★★'],
       /* 资源实测锚点修正：dx 水平、dy 脚底相对包围盒底部 */
       anchorFix: { dx: 0, dy: 0 },
       /* 测量包围盒时跳过的槽位（这套 spine 自带地面贴花，会干扰脚底定位） */
-      boundsIgnore: '^(dimian|eye_zun)'
+      boundsIgnore: '^(dimian|eye_zun)',
+      /* 大招表：一段，怒气一次清空 */
+      spells: [
+        {
+          name: '魔人斩', cost: 100, dur: 1.55, lunge: 120, flash: .22, zoom: 1.1, slow: .92,
+          hits: [
+            { at: .34, to: .50, dmg: 55, range: 205, kb: 40, hs: .06 },
+            { at: .58, to: .74, dmg: 55, range: 210, kb: 40, hs: .06 },
+            { at: .84, to: 1.04, dmg: 128, range: 232, kb: 210, hs: .16 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'kate',
+      name: 'Kate',
+      title: '机械 · 旋刃',
+      unlocked: true,
+      spine: 'assets/Kate/1.json',
+      effect: 'assets/Kate/1_effect.json',   // 特效副骨架，与主体同坐标叠加
+      anims: {
+        idle: 'battle_idle',   // 呼吸待机
+        walk: 'idle',          // 武器旋转的移动姿态
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: 1,
+      speed: 292,
+      depthSpeed: 104,
+      height: 232,
+      weight: .92,
+      tint: 0x6fd0ff,
+      stars: ['★★★', '★★★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^eff_shadow',
+      /* 招式帧数据全部按 tools/merged_curve.js 的实测前伸标定：
+       * 主体与特效同速推进，range 取「兵器前伸 + 对手半身(约 66)」并留一点余量。
+       * 旋刃 35%~77% 飞剑在前，裂风有两个前伸峰（13%~30% 风刃、63%~80% 挥扫），
+       * 终焉是贴身气场（前伸只到 37），所以判定收得很短，靠 lunge 冲脸。 */
+      atk: [
+        { dur: .58, hits: [{ at: .05, to: .19, dmg: 58, range: 158, kb: 54, hs: .07 }], lunge: 46, chainAfter: .30 },
+        { dur: .54, hits: [{ at: .05, to: .17, dmg: 50, range: 152, kb: 48, hs: .07 }], lunge: 58, chainAfter: .28 },
+        { dur: .72, hits: [{ at: .07, to: .23, dmg: 74, range: 166, kb: 132, hs: .12 }], lunge: 74, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '旋刃', cost: 40, dur: 1.5, lunge: 84, flash: .12, zoom: 1.06, slow: .95,
+          hits: [
+            { at: .50, to: .74, dmg: 60, range: 210, kb: 62, hs: .07 },
+            { at: .82, to: 1.16, dmg: 76, range: 235, kb: 96, hs: .09 }
+          ]
+        },
+        {
+          name: '裂风', cost: 65, dur: 1.7, lunge: 120, flash: .18, zoom: 1.08, slow: .92,
+          hits: [
+            { at: .22, to: .50, dmg: 68, range: 215, kb: 74, hs: .07 },
+            { at: 1.08, to: 1.36, dmg: 104, range: 205, kb: 158, hs: .12 }
+          ]
+        },
+        {
+          name: '终焉', cost: 100, dur: 3.2, lunge: 150, flash: .42, zoom: 1.16, slow: .8,
+          hits: [
+            { at: .60, to: .90, dmg: 66, range: 132, kb: 52, hs: .06 },
+            { at: 1.30, to: 1.60, dmg: 66, range: 136, kb: 52, hs: .06 },
+            { at: 2.00, to: 2.35, dmg: 82, range: 146, kb: 70, hs: .08 },
+            { at: 2.60, to: 3.05, dmg: 152, range: 168, kb: 232, hs: .18 }
+          ]
+        }
+      ]
     },
     { id: 'verga', name: 'Vergil', title: '待解锁', unlocked: false, placeholder: true },
     { id: 'nero', name: 'Nero', title: '待解锁', unlocked: false, placeholder: true }

@@ -134,13 +134,18 @@ body.fight #bgMenu{display:none}
   background:radial-gradient(circle at 35% 30%,#fff,rgba(224,69,60,.85));box-shadow:0 0 12px rgba(224,69,60,.5)}
 .padHint{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-size:10px;color:var(--muted)}
 #btns{position:absolute;right:calc(12px + var(--sa-r));bottom:calc(12px + var(--sa-b));
-  display:flex;align-items:flex-end;gap:12px}
+  display:flex;align-items:flex-end;gap:10px}
+#spellBtns{display:flex;align-items:flex-end;gap:9px}
 .skill{appearance:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);
   width:min(calc(17 * var(--lvh)),76px);height:min(calc(17 * var(--lvh)),76px);display:flex;flex-direction:column;align-items:center;justify-content:center;
   cursor:pointer;font-size:13px;line-height:1.1}
 .skill small{font-size:9px;color:var(--muted)}
 .skill.atk{background:linear-gradient(180deg,rgba(255,107,94,.9),rgba(224,69,60,.9));border-color:transparent;width:min(calc(20 * var(--lvh)),90px);height:min(calc(20 * var(--lvh)),90px)}
-.skill.big{background:linear-gradient(180deg,rgba(78,168,255,.85),rgba(40,90,160,.9));border-color:transparent}
+.skill.sp{width:min(calc(15 * var(--lvh)),66px);height:min(calc(15 * var(--lvh)),66px);font-size:12px;border-color:transparent}
+.skill.sp b{letter-spacing:0}
+.skill.sp1{background:linear-gradient(180deg,rgba(110,225,190,.88),rgba(28,112,96,.9))}
+.skill.sp2{background:linear-gradient(180deg,rgba(78,168,255,.85),rgba(40,90,160,.9))}
+.skill.sp3{background:linear-gradient(180deg,rgba(196,126,255,.88),rgba(94,42,158,.92))}
 .skill.off{opacity:.35}
 .skill:active{transform:scale(.93)}
 .skill.hit{transform:scale(.9);filter:brightness(1.6)}

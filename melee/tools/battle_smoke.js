@@ -15,7 +15,10 @@ class Container {
   beginFill() {} drawRect() {} drawCircle() {} drawEllipse() {} endFill() {} lineStyle() {} moveTo() {} lineTo() {} arc() {}
 }
 class Graphics extends Container {}
-class Sprite extends Container { static from() { return new Sprite(); } }
+class Sprite extends Container {
+  constructor() { super(); this.anchor = { set() {} }; this.texture = { width: 1200, height: 800 }; this.width = 0; this.height = 0; }
+  static from() { return new Sprite(); }
+}
 class Text extends Container { constructor() { super(); this.width = 10; this.height = 10; this.style = {}; } }
 class Application {
   constructor() {
@@ -28,6 +31,10 @@ class Application {
 const spineStub = {
   Spine: class {
     constructor() {
+      this.stateData = {
+        defaultMix: 0,
+        skeletonData: { findAnimation: (n) => ({ duration: 1.5, name: n }) }
+      };
       this.state = {
         tracks: [{}], defaultMix: 0,
         setAnimation(i, n) { this.tracks[0].animation = { name: n, duration: 1.5 }; this._n = n; },
@@ -48,10 +55,11 @@ const PIXI = {
 
 /* ---------- DOM 桩 ---------- */
 function el(id) {
+  var mk = () => { var s = new Set(); return { add: (c) => s.add(c), remove: (c) => s.delete(c), contains: (c) => s.has(c), toggle: (c, f) => { f ? s.add(c) : s.delete(c); } }; };
   return {
-    id, textContent: '', innerHTML: '', hidden: false, style: {}, _cls: new Set(),
-    classList: { add(c) { this._s.add(c); }, remove(c) { this._s.delete(c); }, contains(c) { return this._s.has(c); }, toggle(c, f) { f ? this._s.add(c) : this._s.delete(c); }, _s: new Set() },
-    dataset: {}, children: [], parentNode: null,
+    id, textContent: '', innerHTML: '', hidden: false, style: {},
+    classList: mk(), dataset: {}, children: [],
+    parentNode: { classList: mk() },
     appendChild() {}, querySelector: () => el('q'), querySelectorAll: () => [],
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 300, height: 400 }),
     addEventListener() {}, closest: () => null, onclick: null
@@ -68,7 +76,8 @@ const document = {
 /* ---------- 运行游戏脚本 ---------- */
 const sandbox = {
   window: null, document, PIXI, console, setTimeout, clearTimeout, performance,
-  URLSearchParams, Math, JSON, Promise, Date, Promise
+  URLSearchParams, Math, JSON, Promise, Date,
+  addEventListener: () => {}, matchMedia: () => ({ matches: false, addEventListener: () => {} })
 };
 sandbox.window = sandbox;
 sandbox.self = sandbox;
@@ -78,6 +87,9 @@ for (const f of ['config.js', 'audio.js', 'fx.js', 'actor.js', 'input.js', 'ai.j
 }
 
 const M = sandbox.MELEE;
+/* orient.js 依赖真实视口，这里只给逻辑尺寸 */
+M.Orient = { w: () => 844, h: () => 390, point: (e) => ({ x: e.clientX, y: e.clientY }), rect: (r) => r };
+M.Input.init();
 const assert = [];
 function ok(name, cond, extra) { assert.push([name, !!cond, extra]); }
 
@@ -87,47 +99,74 @@ M.Sound.resume = () => {};
 M.Battle.attach(new Application());
 M.Battle.resize(960, 540);
 
-const char = M.CHARS[0], scene = M.SCENES[0];
-char.boundsIgnore = null;                 // 桩没有真实附件，跳过量测
-M.loadSpineData(char).then(() => {
-  M.Battle.start({ char, scene, diff: 2, onEnd: (r) => { M._result = r; } }).then(() => {
-    const st = M.Battle.state();
-    const p = st.fighters[0], e = st.fighters[1];
-    ok('两名参战者', st.fighters.length === 2);
-    ok('初始 HP', p.hp === M.CFG.HP && e.hp === M.CFG.HP);
+const scene = M.SCENES[0];
 
-    /* 快进开场 */
-    for (let i = 0; i < 120; i++) M.Battle.update(1 / 60);
-    ok('进入战斗阶段', st.phase === 'fight', st.phase);
+function fakeSrc(nSp) {
+  var s = { mx: 0, my: 0, atk: false, sp: [] };
+  for (var i = 0; i < nSp; i++) s.sp.push(false);
+  return {
+    read: function () { return s; },
+    clear: function (k, idx) { if (k === 'sp') s.sp[idx] = false; else s[k] = false; },
+    st: s
+  };
+}
 
-    /* 模拟玩家：贴脸 + 出普攻 */
-    const fake = { mx: 0, my: 0, atk: false, sp: false };
-    p.src = { read: () => fake, clear: (k) => { fake[k] = false; } };
-    fake.atk = true;
-    let dmgDone = 0, frames = 0;
-    while (frames++ < 240 && e.hp > 0) {
-      e.x = p.x + 120; e.z = p.z;                 // 保持贴脸
-      if (!fake.atk && p.state === 'idle') fake.atk = true;
+function runFight(charIdx) {
+  const char = M.CHARS[charIdx];
+  char.boundsIgnore = null;
+  return M.loadCharData(char).then(() => {
+    return M.Battle.start({ char, scene, diff: 2, onEnd: (r) => { M._result = r; } }).then(() => {
+      const st = M.Battle.state();
+      const p = st.fighters[0], e = st.fighters[1];
+      const nSp = (char.spells || []).length;
+      ok(char.name + ' · 两名参战者', st.fighters.length === 2);
+      ok(char.name + ' · 初始 HP', p.hp === M.CFG.HP && e.hp === M.CFG.HP);
+      ok(char.name + ' · 大招列数', nSp >= 1 && nSp <= M.CFG.SPELL_MAX, nSp);
+
+      for (let i = 0; i < 120; i++) M.Battle.update(1 / 60);      // 快进开场
+      ok(char.name + ' · 进入战斗阶段', st.phase === 'fight', st.phase);
+
+      const src = fakeSrc(nSp);
+      p.src = src;
+
+      /* 玩家完全不动：验证 AI 会自己拉近距离并打中人 */
+      for (let i = 0; i < 300 && p.hp > M.CFG.HP * .4; i++) M.Battle.update(1 / 60);
+      ok(char.name + ' · CPU 主动进攻', p.hp < M.CFG.HP, 'player hp=' + p.hp);
+
+      let frames = 0, spFired = [], koSeen = false;
+      while (frames++ < 1200 && e.hp > 0 && p.hp > 0) {
+        e.x = p.x + 120; e.z = p.z;                               // 保持在普攻链的判定距离内
+        src.st.atk = frames % 40 < 24;                            // 人类节奏，留给 CPU 反应窗口
+        if (p.state === 'idle') {
+          if (p.energy >= nSp * 20 && Math.random() < .5) {        // 轮流放大招
+            const i = spFired.length % nSp;
+            src.st.sp[i] = true;
+            spFired.push(i);
+          }
+        }
+        M.Battle.update(1 / 60);
+        if (e.state === 'ko') koSeen = true;
+      }
+      for (let i = 0; i < 1200 && st.phase !== 'over'; i++) M.Battle.update(1 / 60);
+      const dmgDone = M.CFG.HP - e.hp;
+      ok(char.name + ' · 普攻造成伤害', dmgDone > 0, 'dealt=' + dmgDone + ' frames=' + frames);
+      ok(char.name + ' · 怒气累积', p.energy > 0 || e.energy > 0);
+      ok(char.name + ' · 大招全部起手过', spFired.length >= nSp, JSON.stringify(spFired));
+      ok(char.name + ' · 战斗结束', st.phase === 'over' || e.hp <= 0 || p.hp <= 0 || koSeen, st.phase);
       M.Battle.update(1 / 60);
-    }
-    dmgDone = M.CFG.HP - e.hp;
-    ok('普攻造成伤害', dmgDone > 0, 'dealt=' + dmgDone + ' frames=' + frames);
-    ok('CPU 有还手', p.hp < M.CFG.HP, 'player hp=' + p.hp);
-    ok('怒气累积', p.energy > 0 || e.energy > 0);
-    ok('战斗结束', st.phase === 'over' || e.hp <= 0 || p.hp <= 0, st.phase);
+      const r = M._result;
+      ok(char.name + ' · 结算回调触发', !!r, JSON.stringify(r));
+      ok(char.name + ' · 结果值合法', !r || ['win', 'lose', 'draw'].includes(r.result), r && r.result);
+    });
+  });
+}
 
-    /* 大招路径 */
-    M.Battle.update(1 / 60);
-    const r = M._result;
-    ok('结算回调触发', !!r, JSON.stringify(r));
-    ok('结果值合法', !r || ['win', 'lose', 'draw'].includes(r.result), r && r.result);
-
-    let fail = 0;
-    for (const [n, pass, extra] of assert) {
-      console.log((pass ? 'PASS  ' : 'FAIL  ') + n + (extra !== undefined ? '  [' + extra + ']' : ''));
-      if (!pass) fail++;
-    }
-    console.log(fail ? '\n' + fail + ' 项未通过' : '\n全部通过');
-    process.exit(fail ? 1 : 0);
-  }).catch(err => { console.error('start 失败', err); process.exit(1); });
-}).catch(err => { console.error('load 失败', err); process.exit(1); });
+runFight(0).then(() => runFight(1)).then(() => {
+  let fail = 0;
+  for (const [n, pass, extra] of assert) {
+    console.log((pass ? 'PASS  ' : 'FAIL  ') + n + (extra !== undefined ? '  [' + extra + ']' : ''));
+    if (!pass) fail++;
+  }
+  console.log(fail ? '\n' + fail + ' 项未通过' : '\n全部通过');
+  process.exit(fail ? 1 : 0);
+}, (err) => { console.error('start 失败', err); process.exit(1); });

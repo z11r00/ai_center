@@ -5,7 +5,9 @@
 
   function AI(diff) {
     this.d = M.DIFFS[diff] || M.DIFFS[1];
-    this.want = { mx: 0, my: 0, atk: false, sp: false };
+    var n = M.CFG.SPELL_MAX, sp = [];
+    while (n--) sp.push(false);
+    this.want = { mx: 0, my: 0, atk: false, sp: sp };
     this.tReact = 0;      // 反应延迟
     this.tDecide = 0;     // 决策间隔
     this.tHold = 0;       // 当前意图保持时间
@@ -13,7 +15,10 @@
     this.mode = 'wait';
   }
 
-  AI.prototype.clear = function (k) { this.want[k] = false; };
+  AI.prototype.clear = function (k, i) {
+    if (k === 'sp') { if (i == null) this.want.sp = this.want.sp.map(function () { return false; }); else this.want.sp[i] = false; }
+    else this.want[k] = false;
+  };
 
   AI.prototype.read = function () { return this.want; };
 
@@ -28,7 +33,8 @@
 
     var dx = foe.x - me.x, dz = foe.z - me.z;
     var adx = Math.abs(dx);
-    var range = M.MOVES.atk[0].hits[0].range * .82;
+    var atkTable = me.char.atk || M.MOVES.atk;
+    var range = atkTable[0].hits[0].range * .82;
     var aligned = Math.abs(dz) <= M.CFG.DEPTH_HIT;
 
     /* 反应窗口内不做新决策，模拟人类延迟 */
@@ -71,9 +77,17 @@
         w.my = aligned ? 0 : (dz > 0 ? 1 : -1);
         if (aligned) {
           this.tHold = U.rand(.12, .3);
-          /* 怒气够且距离合适时放大招 */
-          if (me.energy >= M.CFG.ENERGY_MAX && adx < M.MOVES.sp.hits[2].range * .8 && Math.random() < d.spUse) {
-            w.sp = true;
+          w.sp = w.sp.map(function () { return false; });
+          /* 怒气够、打得到的招里挑最狠的一段 */
+          var best = -1;
+          for (var i = 0; i < me.char.spells.length; i++) {
+            var s = me.char.spells[i];
+            if (me.energy < s.cost) continue;
+            if (adx > s.hits[s.hits.length - 1].range * .8) continue;
+            best = i;
+          }
+          if (best >= 0 && Math.random() < d.spUse) {
+            w.sp[best] = true;
           } else if (Math.random() < .92) {
             w.atk = true;
             /* 连段倾向：难度高更爱追打 */

@@ -25,9 +25,10 @@
     <button class="btn ghost" id="btnHelp">操作说明</button>
     <button class="btn ghost" id="btnSound">音效：开</button>
     <div class="tips" id="helpBox" hidden>
-      <p><b>手机</b>：左半屏按住拖动 = 八方向移动（上下是纵深走位），右下「普攻」「大招」。</p>
-      <p><b>电脑</b>：WASD 或方向键移动，J 普攻，K 大招，P 暂停，Enter 确认。</p>
-      <p>本作没有防御和闪避，靠纵深走位躲招；命中或被打中都攒怒气，怒气满 100 放大招。</p>
+      <p><b>手机</b>：左半屏按住拖动 = 八方向移动（上下是纵深走位），右下「普攻」，旁边是该角色的全部大招按钮。</p>
+      <p><b>电脑</b>：WASD 或方向键移动，J 普攻，1 / 2 / 3（K / L / ; 同效）放大招，P 暂停，Enter 确认。</p>
+      <p>本作没有防御和闪避，靠纵深走位躲招；命中或被打中都攒怒气，按钮上标的是该招的怒气消耗，怒气不够按钮变灰。</p>
+      <p><b>Dante</b> 一段大招（100 怒气），<b>Kate</b> 三段（旋刃 40 / 裂风 65 / 终焉回路 100），越贵越强。</p>
     </div>
   </div>
 </section>
@@ -93,7 +94,7 @@
   </div>
 
   <div id="btns">
-    <button class="skill big" id="btnSp"><b>大招</b><small>K</small></button>
+    <div id="spellBtns"></div>
     <button class="skill atk" id="btnAtk"><b>普攻</b><small>J</small></button>
   </div>
 </section>

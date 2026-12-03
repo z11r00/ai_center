@@ -43,14 +43,14 @@
   /* ---------- 回合会话 ---------- */
   B.start = function (opts) {
     /* opts: {char, scene, diff, onEnd} */
-    return M.loadSpineData(opts.char).then(function (data) {
+    return M.loadCharData(opts.char).then(function (assets) {
       B.destroy();
       st = {
         opts: opts, phase: 'intro', phaseT: 0, time: C.ROUND_TIME,
         hitstop: 0, shake: 0, shakeT: 0, zoom: 1, zoomT: 1, slow: 1,
-        cam: { x: C.WORLD_W / 2 }, scene: opts.scene, data: data,
-        fighters: [mkFighter(opts.char, data, 0, M.Input),
-                   mkFighter(opts.char, data, 1, new M.AI(opts.diff))]
+        cam: { x: C.WORLD_W / 2 }, scene: opts.scene, assets: assets,
+        fighters: [mkFighter(opts.char, assets, 0, M.Input),
+                   mkFighter(opts.char, assets, 1, new M.AI(opts.diff))]
       };
       st.bg = PIXI.Sprite.from(opts.scene.img);
       st.bg.anchor.set(.5);
@@ -71,16 +71,17 @@
   B.state = function () { return st; };   // 供 tools/shot.js 断言与调参
   B.layers = function () { return lay; };
   B.viewInfo = function () { return view; };
+  B.syncSpellBtns = function () { if (st) refreshSpells(st.fighters[0]); };
 
-  function mkFighter(char, data, side, src) {
+  function mkFighter(char, assets, side, src) {
     var f = {
       side: side, src: src, char: char,
-      actor: new M.Actor(char, data),
+      actor: new M.Actor(char, assets.data, assets.effect),
       x: side ? C.WORLD_W * .58 : C.WORLD_W * .42,
       z: C.DEPTH * .5,
       hp: C.HP, energy: C.ENERGY_START,
-      state: 'idle', st: 0, step: 0, move: null, applied: [],
-      hurtDur: .3, kbVel: 0, kbSpin: 0,
+      state: 'idle', st: 0, step: 0, spell: 0, move: null, applied: [],
+      hurtDur: .3, kbVel: 0, kbSpin: 0, koAnim: false,
       combo: 0, comboT: 0, face: side ? -1 : 1, koT: 0
     };
     lay.actors.addChild(f.actor.node);
@@ -138,30 +139,42 @@
   }
 
   function startAtk(f, step) {
-    f.state = 'atk'; f.st = 0; f.step = step; f.move = MOVES.atk[step];
+    var table = f.char.atk || MOVES.atk;
+    f.state = 'atk'; f.st = 0; f.step = step; f.move = table[step];
     f.applied = [];
     laneAssist(f);
     f.actor.play('attack');
     f.actor.rate(f.move.dur);
     M.Sound.slash();
   }
-  function startSp(f) {
-    f.state = 'sp'; f.st = 0; f.step = 0; f.move = MOVES.sp;
+  function startSp(f, i) {
+    var sp = f.char.spells[i];
+    if (!sp) return;
+    f.state = 'sp'; f.st = 0; f.step = 0; f.spell = i; f.move = sp;
     f.applied = [];
     laneAssist(f);
-    f.energy = 0;
-    setBar('en', f.side, 0);
-    f.actor.play('special');
-    f.actor.rate(f.move.dur);
+    f.energy = Math.max(0, f.energy - sp.cost);
+    setBar('en', f.side, f.energy / C.ENERGY_MAX);
+    if (!f.actor.play('sp' + (i + 1))) f.actor.play('attack');
+    f.actor.rate(sp.dur);
     M.Sound.charge();
-    M.FX.screenFlash(.22, 0xbfe6ff);
-    st.zoomT = 1.1;
-    st.slow = .92;
+    M.FX.screenFlash(sp.flash || .2, 0xbfe6ff);
+    st.zoomT = sp.zoom || 1.1;
+    st.slow = sp.slow || .92;
   }
   function toIdle(f) {
     f.state = 'idle'; f.st = 0; f.move = null;
     f.actor.play('idle', true);
     f.actor.timeScale = 1;
+  }
+
+  /* 怒气不够的大招按钮置灰 */
+  function refreshSpells(f) {
+    var btns = document.querySelectorAll('#spellBtns .skill');
+    for (var i = 0; i < btns.length; i++) {
+      var sp = f.char.spells[i];
+      btns[i].classList.toggle('off', !sp || f.energy < sp.cost);
+    }
   }
 
   function inRange(att, def, hit) {
@@ -185,6 +198,8 @@
       def.state = 'hurt'; def.st = 0;
       def.hurtDur = Math.max(.12, (.22 + hit.hs * 1.4) * Math.pow(.86, att.combo));
       def.kbVel = hit.kb * att.face / def.char.weight * 3.4;
+      def.hurtAnim = def.actor.play('hurt');
+      if (def.hurtAnim) def.actor.rate(def.hurtDur);
       def.actor.flash(0xff9a9a, .1);
     }
     att.combo++; att.comboT = C.COMBO_WINDOW;
@@ -229,7 +244,7 @@
       } else if (f.st > h.to) f.applied[i] = true;
     }
     /* 连段：判定段之后按攻击键接下一段 */
-    if (allowChain && f.state === 'atk' && f.step < MOVES.atk.length - 1 && f.st > mv.chainAfter) {
+    if (allowChain && f.state === 'atk' && f.step < (f.char.atk || MOVES.atk).length - 1 && f.st > mv.chainAfter) {
       var r = f.src.read(0);
       if (r.atk) { f.src.clear('atk'); startAtk(f, f.step + 1); return; }
     }
@@ -252,6 +267,7 @@
       f.x = U.clamp(f.x + f.kbVel * dt, C.X_MIN, C.X_MAX);
       f.kbVel *= Math.exp(-dt * 3.2);
       sync(f);
+      if (f.koAnim) { f.actor.update(dt); return; }
       f.actor.node.rotation = -f.face * 1.45 * t;
       f.actor.node.y = groundY(f.z) - 14 * t;
       f.actor.update(dt * .35);
@@ -263,7 +279,7 @@
       f.x += f.kbVel * dt;
       f.kbVel *= Math.exp(-dt * 7);
       f.x = U.clamp(f.x, C.X_MIN, C.X_MAX);
-      if (f.st > .12) f.actor.flash(0xffd0c8, .04);
+      if (!f.hurtAnim && f.st > .12) f.actor.flash(0xffd0c8, .04);
       f.actor.update(dt);
       sync(f);
       if (f.st >= f.hurtDur) toIdle(f);
@@ -296,7 +312,12 @@
     var o = other(f);
     f.face = o.x >= f.x ? 1 : -1;
 
-    if (r.sp && f.energy >= C.ENERGY_MAX) { f.src.clear('sp'); startSp(f); }
+    /* 多段大招：按下的那一列里，怒气够的最先起手 */
+    var spIdx = -1;
+    for (var i = 0; i < r.sp.length; i++) {
+      if (r.sp[i] && f.char.spells[i] && f.energy >= f.char.spells[i].cost) { spIdx = i; break; }
+    }
+    if (spIdx >= 0) { f.src.clear('sp', spIdx); startSp(f, spIdx); }
     else if (r.atk) { f.src.clear('atk'); startAtk(f, 0); }
 
     sync(f);
@@ -316,8 +337,9 @@
 
   function ko(f, killer) {
     f.state = 'ko'; f.koT = 0; f.hp = 0;
-    f.actor.play('idle', true);
     f.actor.dead();
+    f.koAnim = f.actor.play('ko');
+    if (f.koAnim) f.actor.rate(1.2); else f.actor.play('idle', true);
     st.phase = 'ko'; st.phaseT = 0;
     st.slow = .28; st.zoomT = 1.22; st.shake = 1;
     M.FX.screenFlash(.6, 0xffffff);
@@ -332,7 +354,7 @@
     if (kind === 'en') {
       var box = el.parentNode;
       box.classList.toggle('full', ratio >= 1);
-      if (side === 0) document.getElementById('btnSp').classList.toggle('off', ratio < 1);
+      if (side === 0 && st) refreshSpells(st.fighters[0]);
     }
   }
   function showCombo(side, n, dmg) {
