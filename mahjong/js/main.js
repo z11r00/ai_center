@@ -97,6 +97,7 @@
   var closeRules = function () { S.click(); $('rules').classList.add('hidden'); };
   $('btnRulesClose').onclick = $('btnRulesX').onclick = closeRules;
   $('btnStats0').onclick = function () { S.click(); UI.showStats(); };
+  $('btnSite').onclick = function () { G.location.href = '../index.html'; };
   $('btnStatsClose').onclick = function () { S.click(); $('stats').classList.add('hidden'); };
   $('btnStatsReset').onclick = function () { S.click(); localStorage.removeItem('mj_stats'); UI.showStats(); };
 

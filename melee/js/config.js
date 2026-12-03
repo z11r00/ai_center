@@ -99,7 +99,7 @@
       stars: ['★★★', '★★★★'],
       anchorFix: { dx: 0, dy: 0 },
       boundsIgnore: '^(eff_shadow|W_|propeller|pin)',
-      /* 招式帧数据按 tools/kate_curve.js 的实测前伸标定（镜像后：前伸 = -x）。
+      /* 招式帧数据按 tools/char_curve.js?char=kate 的实测前伸标定（镜像后：前伸 = -x）。
        * 平A 举剑蓄力到 35% 才向前挥（37.5% 前伸冲到 370，之后保持 277），
        * 所以三段判定都放在 38%~62%，range 仍取保守值，别让这把长刀比 Dante 还手长。
        * 旋刃 27%~57% 刀身在前、62% 后飞剑离手；裂风有两个前伸峰（12%、27%）与 77% 后的回扫；
@@ -131,6 +131,69 @@
             { at: 1.30, to: 1.60, dmg: 66, range: 136, kb: 52, hs: .06 },
             { at: 2.00, to: 2.35, dmg: 82, range: 146, kb: 70, hs: .08 },
             { at: 2.60, to: 3.05, dmg: 152, range: 168, kb: 232, hs: .18 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'tia',
+      name: 'Tia',
+      title: '赤刃 · 双剑',
+      unlocked: true,
+      spine: 'assets/Tia/2.json',
+      effect: 'assets/Tia/2_effect.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: 1,       // 资源本身朝右，出招轨迹指向 +x
+      speed: 300,
+      depthSpeed: 100,
+      height: 230,
+      weight: .9,
+      tint: 0xff5f7a,
+      stars: ['★★★★', '★★★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(eff_shadow|eff_|innerline|blade|swordS)',
+      /* 招式帧数据按 tools/char_curve.js 实测（前伸相对身体锚点，单位＝虚拟 px）。
+       * 平A 有两记前伸峰：15%~25%（110）和 72%~80%（123），中间 32%~67% 是收剑蓄力，
+       * 所以前两段吃第一个峰，第三段吃第二个峰，range 压在 Dante 之下。
+       * 赤斩 37%~52% 巨刃下劈（峰值 332）、67% 后是拖刀弧；疾影是突进技，
+       * 7%~22% 边冲边砍（身体前移 8→83），77% 才补最后一刀；
+       * 暗华 0~40% 只是起手，42% 之后动画给根骨推了一大段镜头位移，渲染层会把这段位移丢掉
+       * （人还站在判定点上，爆发图跑屏幕外去了），所以判定按爆发节奏平铺四段，
+       * 冲击感交给引擎自己的命中特效，靠 lunge 冲脸。 */
+      atk: [
+        { dur: .56, hits: [{ at: .07, to: .15, dmg: 54, range: 158, kb: 50, hs: .07 }], lunge: 52, chainAfter: .30 },
+        { dur: .52, hits: [{ at: .06, to: .14, dmg: 48, range: 154, kb: 46, hs: .07 }], lunge: 62, chainAfter: .28 },
+        { dur: .74, hits: [{ at: .50, to: .60, dmg: 70, range: 170, kb: 126, hs: .12 }], lunge: 78, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '赤斩', cost: 40, dur: 1.5, lunge: 96, flash: .14, zoom: 1.07, slow: .94,
+          hits: [
+            { at: .55, to: .74, dmg: 62, range: 200, kb: 66, hs: .08 },
+            { at: 1.00, to: 1.22, dmg: 84, range: 212, kb: 104, hs: .1 }
+          ]
+        },
+        {
+          name: '疾影', cost: 65, dur: 1.7, lunge: 150, flash: .2, zoom: 1.08, slow: .9,
+          hits: [
+            { at: .12, to: .36, dmg: 56, range: 186, kb: 44, hs: .06 },
+            { at: .38, to: .46, dmg: 62, range: 192, kb: 60, hs: .07 },
+            { at: 1.3, to: 1.44, dmg: 98, range: 200, kb: 168, hs: .13 }
+          ]
+        },
+        {
+          name: '暗华', cost: 100, dur: 2.8, lunge: 140, flash: .4, zoom: 1.16, slow: .82,
+          hits: [
+            { at: .55, to: .85, dmg: 58, range: 150, kb: 48, hs: .06 },
+            { at: 1.05, to: 1.35, dmg: 62, range: 156, kb: 50, hs: .06 },
+            { at: 1.55, to: 1.9, dmg: 78, range: 162, kb: 72, hs: .08 },
+            { at: 2.15, to: 2.6, dmg: 150, range: 186, kb: 226, hs: .18 }
           ]
         }
       ]

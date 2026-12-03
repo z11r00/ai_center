@@ -4,7 +4,8 @@
   var D = window.MELEE.debug;
   document.getElementById('btnStart').click();
   await sleep(700);
-  document.querySelectorAll('#charGrid .card')[1].click();
+  var card = +(new URLSearchParams(location.search).get('card') || 1);
+  document.querySelectorAll('#charGrid .card')[card].click();
   await sleep(2200);
   function info(a) {
     if (!a) return null;

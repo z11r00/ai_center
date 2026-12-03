@@ -179,8 +179,8 @@ function runCross(pIdx, cIdx) {
 }
 
 /* 朝向跟随左右操作，松手保持 */
-function runFacing() {
-  const char = M.CHARS[1];
+function runFacing(charIdx) {
+  const char = M.CHARS[charIdx];
   char.boundsIgnore = null;
   return M.loadCharData(char).then(() =>
     M.Battle.start({ char, scene, diff: 1, onEnd: () => {} }).then(() => {
@@ -189,19 +189,21 @@ function runFacing() {
       const src = fakeSrc((char.spells || []).length);
       p.src = src;
       src.st.mx = -1; for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
-      ok('朝向 · 左移翻向左', p.face === -1, p.face);
+      ok(char.name + ' · 朝向 · 左移翻向左', p.face === -1, p.face);
       src.st.mx = 0; p.x -= 400;                        // 移开对手，排除自动转向的干扰
       for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
-      ok('朝向 · 松手保持', p.face === -1, p.face);
+      ok(char.name + ' · 朝向 · 松手保持', p.face === -1, p.face);
       src.st.mx = 1; for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
-      ok('朝向 · 右移翻向右', p.face === 1, p.face);
+      ok(char.name + ' · 朝向 · 右移翻向右', p.face === 1, p.face);
       src.st.mx = 0; for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
-      ok('朝向 · 静止仍向右', p.face === 1, p.face);
+      ok(char.name + ' · 朝向 · 静止仍向右', p.face === 1, p.face);
     }));
 }
 
-runFight(0).then(() => runFight(1))
-  .then(() => runCross(0, 1)).then(() => runCross(1, 0)).then(runFacing).then(() => {
+runFight(0).then(() => runFight(1)).then(() => runFight(2))
+  .then(() => runCross(0, 1)).then(() => runCross(1, 0))
+  .then(() => runCross(2, 0)).then(() => runCross(0, 2))
+  .then(() => runFacing(1)).then(() => runFacing(2)).then(() => {
   let fail = 0;
   for (const [n, pass, extra] of assert) {
     console.log((pass ? 'PASS  ' : 'FAIL  ') + n + (extra !== undefined ? '  [' + extra + ']' : ''));

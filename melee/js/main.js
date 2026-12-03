@@ -252,6 +252,7 @@
     $('btnSound').onclick = function () {
       this.textContent = '音效：' + (M.Sound.toggle() ? '开' : '关');
     };
+    $('btnSite').onclick = function () { location.href = '../index.html'; };
     $('btnToScene').onclick = function () { M.Sound.ui(); buildScenes(); show('scene'); };
     $('btnFight').onclick = function () { M.Sound.ui(); startFight(); };
     $('btnPause').onclick = function () { pauseToggle(true); };

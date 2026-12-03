@@ -1,0 +1,181 @@
+
+2_effect.png
+size: 404,404
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+eff_blade
+  rotate: false
+  xy: 2, 163
+  size: 18, 238
+  orig: 39, 248
+  offset: 10, 4
+  index: -1
+eff_circle2
+  rotate: false
+  xy: 352, 44
+  size: 35, 35
+  orig: 35, 35
+  offset: 0, 0
+  index: -1
+eff_darkaura
+  rotate: false
+  xy: 94, 279
+  size: 97, 122
+  orig: 100, 129
+  offset: 3, 4
+  index: -1
+eff_darkaura2
+  rotate: false
+  xy: 2, 28
+  size: 105, 133
+  orig: 105, 133
+  offset: 0, 0
+  index: -1
+eff_darkwind
+  rotate: true
+  xy: 247, 7
+  size: 78, 47
+  orig: 78, 47
+  offset: 0, 0
+  index: -1
+eff_ghostrail
+  rotate: true
+  xy: 195, 188
+  size: 102, 103
+  orig: 102, 103
+  offset: 0, 0
+  index: -1
+eff_glare01
+  rotate: false
+  xy: 296, 24
+  size: 54, 55
+  orig: 54, 56
+  offset: 0, 0
+  index: -1
+eff_jump02
+  rotate: true
+  xy: 185, 5
+  size: 80, 27
+  orig: 80, 27
+  offset: 0, 0
+  index: -1
+eff_jump03
+  rotate: false
+  xy: 296, 81
+  size: 85, 27
+  orig: 85, 27
+  offset: 0, 0
+  index: -1
+eff_light
+  rotate: false
+  xy: 352, 10
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+eff_light1
+  rotate: true
+  xy: 34, 18
+  size: 8, 62
+  orig: 8, 73
+  offset: 0, 11
+  index: -1
+eff_line
+  rotate: true
+  xy: 252, 88
+  size: 63, 34
+  orig: 63, 34
+  offset: 0, 0
+  index: -1
+eff_lineb
+  rotate: false
+  xy: 195, 153
+  size: 85, 33
+  orig: 86, 33
+  offset: 1, 0
+  index: -1
+eff_pa01
+  rotate: false
+  xy: 304, 322
+  size: 94, 79
+  orig: 94, 79
+  offset: 0, 0
+  index: -1
+eff_pak_1
+  rotate: true
+  xy: 194, 87
+  size: 64, 56
+  orig: 64, 56
+  offset: 0, 0
+  index: -1
+eff_pak_2
+  rotate: true
+  xy: 109, 4
+  size: 81, 74
+  orig: 81, 74
+  offset: 0, 0
+  index: -1
+eff_pak_3
+  rotate: false
+  xy: 300, 110
+  size: 85, 83
+  orig: 85, 83
+  offset: 0, 0
+  index: -1
+eff_pak_4
+  rotate: false
+  xy: 300, 195
+  size: 90, 86
+  orig: 90, 86
+  offset: 0, 0
+  index: -1
+eff_pubDash
+  rotate: true
+  xy: 109, 87
+  size: 78, 83
+  orig: 78, 83
+  offset: 0, 0
+  index: -1
+eff_slash2
+  rotate: false
+  xy: 94, 167
+  size: 99, 110
+  orig: 99, 110
+  offset: 0, 0
+  index: -1
+eff_smoke
+  rotate: false
+  xy: 304, 283
+  size: 92, 37
+  orig: 92, 37
+  offset: 0, 0
+  index: -1
+eff_smoke2
+  rotate: true
+  xy: 214, 6
+  size: 79, 31
+  orig: 79, 31
+  offset: 0, 0
+  index: -1
+eff_smoke3
+  rotate: false
+  xy: 2, 2
+  size: 30, 24
+  orig: 32, 25
+  offset: 1, 1
+  index: -1
+eff_specialskill
+  rotate: true
+  xy: 22, 184
+  size: 217, 70
+  orig: 217, 70
+  offset: 0, 0
+  index: -1
+innerline
+  rotate: false
+  xy: 193, 292
+  size: 109, 109
+  orig: 109, 109
+  offset: 0, 0
+  index: -1
