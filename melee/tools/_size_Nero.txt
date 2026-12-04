@@ -1,0 +1,8 @@
+EVAL "{\"spine\":\"assets/Nero/3.json\",\"fit\":230,\"anims\":[\"attack\",\"battle_idle\",\"death\",\"enter\",\"hit\",\"idle\",\"skill1\",\"skill2\",\"ultimate\"],\"fxAnims\":[\"attack\",\"battle_idle\",\"death\",\"enter\",\"hit\",\"idle\",\"skill1\",\"skill2\",\"ultimate\"],\"att\":[[\"eff_pubShadow\",-11,-11,-2,-2],[\"handB_01\",-35,-35,-178,-178],[\"weapon_head_1\",17,17,-204,-204],[\"weapon_1\",-30,-30,-192,-192],[\"handB2\",-38,-11,-204,-174],[\"armBU\",-18,-18,-162,-162],[\"armBD\",-45,-45,-142,-142],[\"jacket_back\",-51,36,-157,-64],[\"footB\",-21,-21,-9,-9],[\"legBD\",-34,-34,-56,-56],[\"legBU\",-28,-28,-96,-96],[\"hair_back\",-3,17,-208,-170],[\"pur_back\",-15,31,-191,-164],[\"body\",-35,32,-178,-107],[\"neck\",0,0,-160,-160],[\"footA\",12,12,0,0],[\"legAD\",3,3,-47,-47],[\"legAU\",-8,-8,-88,-88],[\"pelvis\",-38,6,-121,-85],[\"jacketB\",-53,-15,-173,-47],[\"purB\",-29,2,-207,-133],[\"head\",-23,24,-226,-168],[\"ear\",8,8,-188,-188],[\"mouth_01\",-17,0,-182,-172],[\"eye_01\",-19,5,-197,-184],[\"jacketA\",-12,42,-169,-28],[\"purA\",-12,37,-196,-120],[\"armAU\",10,54,-158,-113],[\"armAD\",44,44,-124,-124],[\"handA_01\",15,15,-100,-100]]}"
+saved tools/v_size_Nero.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?p=assets/Nero/3.json&e=assets/Nero/3_effect.json:140:1
+  at http://127.0.0.1:8123/melee/index.html?p=assets/Nero/3.json&e=assets/Nero/3_effect.json:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

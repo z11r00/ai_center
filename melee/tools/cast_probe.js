@@ -38,6 +38,7 @@
   M.Battle.update(1 / 60);
   var v = [];
   function ext(sp) {
+    if (!sp) return { x0: 0, x1: 0, body: null };
     var t2 = sp.skeleton, x0 = 1e9, x1 = -1e9, body = null;
     for (var s = 0; s < t2.slots.length; s++) {
       var slot = t2.slots[s], att = slot.getAttachment();
@@ -58,11 +59,14 @@
   }
   var mb = ext(p.actor.spine), mf = ext(p.actor.fx);
   var lb = p.actor.node.getLocalBounds();
+  var dir = p.actor.flip.scale.x >= 0 ? 1 : -1;   // 资源被镜像时，画面前方是骨架的 -x 一侧
   window.__CAST = JSON.stringify({
     kind: kind, t: frac, state: p.state, face: p.face, flipX: p.actor.flip.scale.x,
     st: Math.round(p.st * 100) / 100, dur: dur, ehp: Math.round(e.hp),
     rawDur: Math.round(p.actor.spine.state.tracks[0].animation.duration * 100) / 100,
-    body: mb.body, fwd: Math.max(mb.x1, mf.x1), back: -Math.min(mb.x0, mf.x0),
+    body: mb.body,
+    fwd: Math.round(dir === 1 ? Math.max(mb.x1, mf.x1) : -Math.min(mb.x0, mf.x0)),
+    back: Math.round(dir === 1 ? -Math.min(mb.x0, mf.x0) : Math.max(mb.x1, mf.x1)),
     box: [Math.round(lb.x), Math.round(lb.x + lb.width), Math.round(lb.height)]
   });
 })().then(null, function (e) { window.__CAST = 'ERR ' + (e && e.stack || e); });

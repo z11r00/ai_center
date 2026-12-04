@@ -149,7 +149,7 @@
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
         hurt: 'hit', ko: 'death'
       },
-      faceDefault: 1,       // 资源本身朝右，出招轨迹指向 +x
+      faceDefault: -1,      // 资源本身朝左：双剑与突刺轨迹都指向 -x，需要整体镜像
       speed: 300,
       depthSpeed: 100,
       height: 230,
@@ -158,11 +158,12 @@
       stars: ['★★★★', '★★★★'],
       anchorFix: { dx: 0, dy: 0 },
       boundsIgnore: '^(eff_shadow|eff_|innerline|blade|swordS)',
-      /* 招式帧数据按 tools/char_curve.js 实测（前伸相对身体锚点，单位＝虚拟 px）。
-       * 平A 有两记前伸峰：15%~25%（110）和 72%~80%（123），中间 32%~67% 是收剑蓄力，
-       * 所以前两段吃第一个峰，第三段吃第二个峰，range 压在 Dante 之下。
-       * 赤斩 37%~52% 巨刃下劈（峰值 332）、67% 后是拖刀弧；疾影是突进技，
-       * 7%~22% 边冲边砍（身体前移 8→83），77% 才补最后一刀；
+      /* 招式帧数据按 tools/char_curve.js 实测（前伸＝剑尖相对身体锚点，单位＝虚拟 px）。
+       * 平A 双剑常驻身前 220 左右，32%~37% 有一记突刺峰（394），50% 之后是收招弧（376），
+       * 所以三段判定压在身前距离上，range 收到 Dante 之下。
+       * 赤斩 0~50% 是举剑过头的蓄力（剑反而在身后 333），52%~63% 才是巨刃下劈（剑 273＋残影 383），
+       * 67% 之后拖刀弧铺满身前，两段判定分别吃下劈和拖刀。
+       * 疾影 0~20% 压低身位突进、剑收在身后，22%~30% 前斩（444），32% 之后只剩拖尾残影（864）；
        * 暗华 0~40% 只是起手，42% 之后动画给根骨推了一大段镜头位移，渲染层会把这段位移丢掉
        * （人还站在判定点上，爆发图跑屏幕外去了），所以判定按爆发节奏平铺四段，
        * 冲击感交给引擎自己的命中特效，靠 lunge 冲脸。 */
@@ -175,15 +176,15 @@
         {
           name: '赤斩', cost: 40, dur: 1.5, lunge: 96, flash: .14, zoom: 1.07, slow: .94,
           hits: [
-            { at: .55, to: .74, dmg: 62, range: 200, kb: 66, hs: .08 },
+            { at: .79, to: .95, dmg: 62, range: 200, kb: 66, hs: .08 },
             { at: 1.00, to: 1.22, dmg: 84, range: 212, kb: 104, hs: .1 }
           ]
         },
         {
           name: '疾影', cost: 65, dur: 1.7, lunge: 150, flash: .2, zoom: 1.08, slow: .9,
           hits: [
-            { at: .12, to: .36, dmg: 56, range: 186, kb: 44, hs: .06 },
-            { at: .38, to: .46, dmg: 62, range: 192, kb: 60, hs: .07 },
+            { at: .38, to: .52, dmg: 56, range: 186, kb: 44, hs: .06 },
+            { at: .55, to: .70, dmg: 62, range: 192, kb: 60, hs: .07 },
             { at: 1.3, to: 1.44, dmg: 98, range: 200, kb: 168, hs: .13 }
           ]
         },
@@ -198,8 +199,297 @@
         }
       ]
     },
-    { id: 'verga', name: 'Vergil', title: '待解锁', unlocked: false, placeholder: true },
-    { id: 'nero', name: 'Nero', title: '待解锁', unlocked: false, placeholder: true }
+    {
+      id: 'verga',
+      name: 'Vergil',
+      title: '稚子 · 战锤',
+      unlocked: true,
+      spine: 'assets/Vergil/5.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: -1,      // 资源朝左：抡锤轨迹指向 -x
+      speed: 272,
+      depthSpeed: 92,
+      height: 234,
+      weight: 1.06,
+      tint: 0x2ec5b6,
+      stars: ['★★★★★', '★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(shadow|weapon|eff_)',
+      /* 实测（tools/char_scan.js + _analyze.py，单位＝虚拟 px，已扣掉渲染层丢掉的根骨位移）：
+       * 平A 起手有一记 190 的预摆，38% 之后锤头才压到身前 260 并一路挂到尾。
+       * 碎岩 前 50% 是把锤举过头（锤反而收到身后），52% 之后才砸下来并推到 457；
+       * 裂地 整段都在收势蓄力，只有 78% 之后那一记砸地够得着人；
+       * 陨坠 前 72% 是原地举锤（身前只 200），75% 之后锤压到 769，末段靠 lunge 补。 */
+      atk: [
+        { dur: .56, hits: [{ at: .22, to: .34, dmg: 60, range: 176, kb: 52, hs: .07 }], lunge: 54, chainAfter: .28 },
+        { dur: .52, hits: [{ at: .24, to: .36, dmg: 54, range: 172, kb: 50, hs: .07 }], lunge: 64, chainAfter: .26 },
+        { dur: .70, hits: [{ at: .34, to: .52, dmg: 78, range: 186, kb: 130, hs: .12 }], lunge: 80, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '碎岩', cost: 40, dur: 1.35, lunge: 104, flash: .16, zoom: 1.07, slow: .93,
+          hits: [
+            { at: .72, to: .94, dmg: 64, range: 208, kb: 60, hs: .07 },
+            { at: 1.06, to: 1.30, dmg: 92, range: 218, kb: 150, hs: .11 }
+          ]
+        },
+        {
+          name: '裂地', cost: 65, dur: 1.9, lunge: 126, flash: .24, zoom: 1.09, slow: .9,
+          hits: [
+            { at: 1.42, to: 1.60, dmg: 70, range: 210, kb: 62, hs: .07 },
+            { at: 1.64, to: 1.88, dmg: 100, range: 218, kb: 176, hs: .12 }
+          ]
+        },
+        {
+          name: '陨坠', cost: 100, dur: 2.8, lunge: 150, flash: .44, zoom: 1.17, slow: .82,
+          hits: [
+            { at: 1.05, to: 1.30, dmg: 58, range: 168, kb: 50, hs: .06 },
+            { at: 1.62, to: 1.86, dmg: 62, range: 176, kb: 54, hs: .06 },
+            { at: 2.10, to: 2.42, dmg: 78, range: 200, kb: 80, hs: .09 },
+            { at: 2.46, to: 2.78, dmg: 152, range: 224, kb: 230, hs: .18 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'nero',
+      name: 'Nero',
+      title: '紫氅 · 肩炮',
+      unlocked: true,
+      spine: 'assets/Nero/3.json',
+      effect: 'assets/Nero/3_effect.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: -1,      // 资源朝左：肩炮与炮口风都指向 -x
+      speed: 288,
+      depthSpeed: 100,
+      height: 236,
+      weight: 1.02,
+      tint: 0x3f74e0,
+      stars: ['★★★★', '★★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(eff_|weapon|dust)',
+      /* 平A 17% 就把炮管甩到身前 330，之后一直挂在 240~300，判定给得早但不给超长 range。
+       * 速射 有两个前伸峰（18% 与 47%~52% 的 462），后段是持续的炮口风；
+       * 蓄炮 动画把根骨推了 -290（渲染层丢掉），量到的 800 多是冲脸位移，只能靠 lunge 顶上；
+       * 歼灭 6 秒的长段同样带 -275 的根骨位移，判定按爆发节奏平铺四段。 */
+      atk: [
+        { dur: .62, hits: [{ at: .12, to: .21, dmg: 58, range: 170, kb: 56, hs: .07 }], lunge: 48, chainAfter: .30 },
+        { dur: .58, hits: [{ at: .11, to: .20, dmg: 52, range: 166, kb: 50, hs: .07 }], lunge: 60, chainAfter: .28 },
+        { dur: .78, hits: [{ at: .50, to: .66, dmg: 76, range: 180, kb: 134, hs: .12 }], lunge: 76, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '速射', cost: 40, dur: 2.0, lunge: 96, flash: .16, zoom: 1.07, slow: .93,
+          hits: [
+            { at: .38, to: .60, dmg: 60, range: 196, kb: 60, hs: .07 },
+            { at: .92, to: 1.34, dmg: 88, range: 210, kb: 120, hs: .1 }
+          ]
+        },
+        {
+          name: '蓄炮', cost: 65, dur: 2.2, lunge: 132, flash: .22, zoom: 1.09, slow: .9,
+          hits: [
+            { at: .86, to: 1.10, dmg: 66, range: 186, kb: 60, hs: .07 },
+            { at: 1.30, to: 1.60, dmg: 74, range: 194, kb: 82, hs: .08 },
+            { at: 1.72, to: 2.12, dmg: 126, range: 206, kb: 186, hs: .15 }
+          ]
+        },
+        {
+          name: '歼灭', cost: 100, dur: 3.8, lunge: 170, flash: .42, zoom: 1.16, slow: .82,
+          hits: [
+            { at: .95, to: 1.25, dmg: 60, range: 162, kb: 52, hs: .06 },
+            { at: 1.55, to: 1.90, dmg: 66, range: 170, kb: 56, hs: .07 },
+            { at: 2.35, to: 2.75, dmg: 84, range: 188, kb: 84, hs: .09 },
+            { at: 3.15, to: 3.62, dmg: 156, range: 206, kb: 238, hs: .18 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'lady',
+      name: 'Lady',
+      title: '白裙 · 手铳',
+      unlocked: true,
+      spine: 'assets/Lady/4.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: -1,      // 资源朝左：枪口与炮光都指向 -x
+      speed: 276,
+      depthSpeed: 96,
+      height: 228,
+      weight: .94,
+      tint: 0xf0d26b,
+      stars: ['★★★★', '★★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(shadow|gun|eff_)',
+      /* 她是远程：42% 枪口一次点亮，身前直接铺到 490 并且一直亮到收尾，
+       * 但那是炮光不是刀刃，range 仍然只给到刀枪之间，别让她隔着半个屏幕打人。
+       * 铳鸣 与平A 是同一段动作（资源里 skill1 复刻了 attack），靠时长和伤害拉开差距；
+       * 轰爆 前 57% 只是举炮，60% 之后炮口才压上来；灭却 要等到 62% 才进入射程。 */
+      atk: [
+        { dur: .56, hits: [{ at: .24, to: .34, dmg: 56, range: 172, kb: 50, hs: .07 }], lunge: 34, chainAfter: .30 },
+        { dur: .52, hits: [{ at: .26, to: .36, dmg: 50, range: 168, kb: 48, hs: .07 }], lunge: 38, chainAfter: .28 },
+        { dur: .68, hits: [{ at: .44, to: .60, dmg: 72, range: 180, kb: 124, hs: .12 }], lunge: 46, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '铳鸣', cost: 40, dur: .9, lunge: 60, flash: .12, zoom: 1.06, slow: .95,
+          hits: [
+            { at: .38, to: .54, dmg: 60, range: 202, kb: 58, hs: .07 },
+            { at: .58, to: .78, dmg: 82, range: 212, kb: 110, hs: .1 }
+          ]
+        },
+        {
+          name: '轰爆', cost: 65, dur: 1.3, lunge: 78, flash: .2, zoom: 1.08, slow: .92,
+          hits: [
+            { at: .72, to: .92, dmg: 66, range: 206, kb: 66, hs: .07 },
+            { at: .98, to: 1.24, dmg: 104, range: 216, kb: 158, hs: .12 }
+          ]
+        },
+        {
+          name: '灭却', cost: 100, dur: 2.6, lunge: 112, flash: .4, zoom: 1.15, slow: .84,
+          hits: [
+            { at: 1.50, to: 1.72, dmg: 66, range: 198, kb: 58, hs: .07 },
+            { at: 1.80, to: 2.06, dmg: 72, range: 206, kb: 78, hs: .08 },
+            { at: 2.14, to: 2.56, dmg: 146, range: 218, kb: 226, hs: .18 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'lolita',
+      name: 'Lolita',
+      title: '金冠 · 臼炮',
+      unlocked: true,
+      spine: 'assets/Lolita/6.json',
+      effect: 'assets/Lolita/6_effect.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: -1,      // 资源朝左：臼炮的抬管与炮口风都指向 -x
+      speed: 296,
+      depthSpeed: 106,
+      height: 224,
+      weight: .88,
+      tint: 0xffa24a,
+      stars: ['★★★', '★★★★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(eff_|weapon)',
+      /* 平A 32% 才把炮管压到身前（250），65% 之后回抬又涨到 330，判定分两段用；
+       * 疾射 用的是同一段 attack，但背后的炮管从头到尾挂着 206，起手就能蹭到人；
+       * 弹幕 动画里她整个人冲出去 250（根骨位移渲染层不留），所以前段判定偏保守；
+       * 终幕 整段身前只有 126，纯粹是原地架炮齐射，判定平铺四段、靠 lunge 冲脸。 */
+      atk: [
+        { dur: .66, hits: [{ at: .21, to: .31, dmg: 56, range: 164, kb: 50, hs: .07 }], lunge: 50, chainAfter: .34 },
+        { dur: .60, hits: [{ at: .22, to: .32, dmg: 50, range: 160, kb: 48, hs: .07 }], lunge: 58, chainAfter: .32 },
+        { dur: .80, hits: [{ at: .46, to: .66, dmg: 74, range: 172, kb: 128, hs: .12 }], lunge: 70, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '疾射', cost: 40, dur: 1.5, lunge: 80, flash: .14, zoom: 1.06, slow: .94,
+          hits: [
+            { at: .06, to: .40, dmg: 52, range: 180, kb: 44, hs: .06 },
+            { at: .50, to: .70, dmg: 66, range: 192, kb: 96, hs: .08 },
+            { at: 1.00, to: 1.36, dmg: 96, range: 200, kb: 160, hs: .12 }
+          ]
+        },
+        {
+          name: '弹幕', cost: 65, dur: 2.2, lunge: 126, flash: .22, zoom: 1.09, slow: .91,
+          hits: [
+            { at: 1.20, to: 1.62, dmg: 70, range: 196, kb: 66, hs: .08 },
+            { at: 1.72, to: 2.14, dmg: 132, range: 212, kb: 186, hs: .14 }
+          ]
+        },
+        {
+          name: '终幕', cost: 100, dur: 3.4, lunge: 160, flash: .42, zoom: 1.16, slow: .83,
+          hits: [
+            { at: .80, to: 1.15, dmg: 58, range: 150, kb: 48, hs: .06 },
+            { at: 1.45, to: 1.85, dmg: 64, range: 156, kb: 52, hs: .06 },
+            { at: 2.15, to: 2.55, dmg: 80, range: 164, kb: 72, hs: .08 },
+            { at: 2.85, to: 3.30, dmg: 148, range: 182, kb: 226, hs: .18 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'jimmy',
+      name: 'Jimmy',
+      title: '星核 · 环杖',
+      unlocked: true,
+      spine: 'assets/Jimmy/7.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: -1,      // 资源朝左：环杖与激光都架在 -x 一侧
+      speed: 262,
+      depthSpeed: 88,
+      height: 238,
+      weight: 1.12,
+      tint: 0x9d7bff,
+      stars: ['★★★★★', '★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(eff_|W_|Weff_|laser|LLL)',
+      /* 7_effect.json 缺 atlas，等重新导出后再挂 effect 副骨架（8.json 同样先搁置）。
+       * 平A 45% 环杖才顶到身前（177），之后一路挂在 150，判定压在峰上；
+       * 双星 50%~90% 是持续推进的杖头，末段掉得很快，别把判定放到 95% 之后；
+       * 光轮 曲线很碎（20%~50% 与 80%~97% 两段），按爆发点铺三段；
+       * 湮灭环 5.57 秒，25% 之后身前常驻 240~320，判定铺四段吃满整段。 */
+      atk: [
+        { dur: .60, hits: [{ at: .27, to: .38, dmg: 58, range: 162, kb: 56, hs: .07 }], lunge: 40, chainAfter: .30 },
+        { dur: .56, hits: [{ at: .28, to: .40, dmg: 52, range: 158, kb: 52, hs: .07 }], lunge: 44, chainAfter: .28 },
+        { dur: .74, hits: [{ at: .34, to: .50, dmg: 76, range: 168, kb: 132, hs: .12 }], lunge: 56, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '双星', cost: 40, dur: 1.45, lunge: 66, flash: .14, zoom: 1.07, slow: .94,
+          hits: [
+            { at: .72, to: 1.00, dmg: 64, range: 196, kb: 62, hs: .07 },
+            { at: 1.06, to: 1.32, dmg: 98, range: 208, kb: 140, hs: .11 }
+          ]
+        },
+        {
+          name: '光轮', cost: 65, dur: 2.6, lunge: 92, flash: .22, zoom: 1.08, slow: .92,
+          hits: [
+            { at: .55, to: .78, dmg: 58, range: 180, kb: 52, hs: .06 },
+            { at: 1.08, to: 1.32, dmg: 66, range: 188, kb: 70, hs: .07 },
+            { at: 2.06, to: 2.48, dmg: 130, range: 204, kb: 190, hs: .15 }
+          ]
+        },
+        {
+          name: '湮灭环', cost: 100, dur: 3.6, lunge: 140, flash: .44, zoom: 1.17, slow: .82,
+          hits: [
+            { at: .95, to: 1.30, dmg: 60, range: 186, kb: 54, hs: .06 },
+            { at: 1.60, to: 1.98, dmg: 66, range: 192, kb: 62, hs: .07 },
+            { at: 2.30, to: 2.72, dmg: 82, range: 200, kb: 84, hs: .09 },
+            { at: 3.00, to: 3.50, dmg: 154, range: 214, kb: 232, hs: .18 }
+          ]
+        }
+      ]
+    }
   ];
 
   M.SCENES = [

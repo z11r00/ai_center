@@ -1,0 +1,9 @@
+saved tools/v_b_lolita.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?screen=battle&char=lolita&cpu=kate&dist=150&kind=atk&t=0.4:140:1
+  at http://127.0.0.1:8123/melee/index.html?screen=battle&char=lolita&cpu=kate&dist=150&kind=atk&t=0.4:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

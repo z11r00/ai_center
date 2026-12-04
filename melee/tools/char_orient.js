@@ -1,6 +1,7 @@
 /* 单角色放大渲染，肉眼判断待机/出招峰值朝哪边：?char=tia&face=1&anim=sp2&t=0.4 */
 (async function () {
   var M = window.MELEE, q = new URLSearchParams(location.search);
+  [].forEach.call(document.querySelectorAll('.screen'), function (s) { s.classList.remove('on'); });
   var c = M.CHARS.filter(function (x) { return x.id === (q.get('char') || 'kate'); })[0];
   var face = +(q.get('face') || 1);
   var anim = q.get('anim') || 'idle';

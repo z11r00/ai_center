@@ -1,0 +1,10 @@
+EVAL "{\"char\":\"lolita\",\"dist\":185,\"moves\":{\"atk\":{\"dmg\":0,\"fwd\":423,\"ph\":\"\"},\"sp1\":{\"dmg\":150,\"fwd\":423,\"ph\":\"\"},\"sp2\":{\"dmg\":186,\"fwd\":614,\"ph\":\"\"},\"sp3\":{\"dmg\":0,\"fwd\":120,\"ph\":\"\"}}}"
+saved tools/v_cb3_lolita.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?screen=battle&char=lolita&cpu=kate&dist=185:140:1
+  at http://127.0.0.1:8123/melee/index.html?screen=battle&char=lolita&cpu=kate&dist=185:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

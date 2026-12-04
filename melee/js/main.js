@@ -244,7 +244,19 @@
   }
 
   /* ---------- 绑定 ---------- */
+  /* 帮助页的名单与大招表跟着 CHARS 走，加人物不用回来改 HTML */
+  function fillHelp() {
+    var on = M.CHARS.filter(function (c) { return c.unlocked; });
+    $('helpNames').textContent = on.map(function (c) { return c.name; }).join('、');
+    $('helpSpells').innerHTML = on.map(function (c) {
+      return '<b>' + c.name + '</b> ' + (c.spells || []).map(function (s) {
+        return s.name + ' ' + s.cost;
+      }).join(' / ');
+    }).join('，') + '。';
+  }
+
   function bind() {
+    fillHelp();
     $('btnStart').onclick = function () { M.Sound.ui(); buildChars(); show('char'); };
     $('btnHelp').onclick = function () {
       var b = $('helpBox'); b.hidden = !b.hidden; M.Sound.ui();

@@ -1,0 +1,7 @@
+EVAL "{\"spine\":\"assets/Vergil/5.json\",\"fit\":230,\"anims\":[\"attack\",\"battle_idle\",\"death\",\"enter\",\"hit\",\"idle\",\"skill1\",\"skill2\",\"ultimate\"],\"fxAnims\":[],\"att\":[[\"shadow\",11,11,-20,-20],[\"armBU\",-18,-18,-134,-134],[\"armBD\",-13,-13,-111,-111],[\"handB\",-35,-35,-103,-103],[\"bag\",-25,49,-177,-111],[\"legBD\",-28,-28,-71,-71],[\"footB\",-23,-23,-38,-38],[\"legBU\",-9,-9,-90,-90],[\"pelvis\",-23,31,-111,-77],[\"legAD\",24,24,-66,-66],[\"footA\",48,48,-38,-38],[\"legAU\",11,11,-99,-99],[\"bagU2\",-31,-17,-160,-118],[\"body\",-26,32,-161,-89],[\"neck\",-18,-18,-149,-149],[\"scar\",-32,-1,-164,-121],[\"head\",-61,12,-219,-145],[\"eyeO\",-54,-15,-186,-157],[\"hair\",-63,-2,-207,-158],[\"bagU\",-15,19,-163,-122],[\"armAU\",1,1,-145,-145],[\"weaponj\",28,78,-135,-88],[\"handA\",35,35,-112,-112],[\"armAD\",25,25,-133,-133],[\"weapon01\",-71,45,-111,-9]]}"
+saved tools/v_size_Vergil.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?p=assets/Vergil/5.json:140:1
+  at http://127.0.0.1:8123/melee/index.html?p=assets/Vergil/5.json:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

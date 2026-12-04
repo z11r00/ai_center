@@ -1,0 +1,286 @@
+
+6.png
+size: 352,352
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+armAD
+  rotate: true
+  xy: 152, 112
+  size: 34, 54
+  orig: 34, 54
+  offset: 0, 0
+  index: -1
+armAU
+  rotate: false
+  xy: 262, 209
+  size: 25, 48
+  orig: 25, 48
+  offset: 0, 0
+  index: -1
+armBD
+  rotate: false
+  xy: 141, 35
+  size: 34, 38
+  orig: 34, 38
+  offset: 0, 0
+  index: -1
+armBU
+  rotate: true
+  xy: 141, 7
+  size: 26, 49
+  orig: 28, 49
+  offset: 1, 0
+  index: -1
+belt
+  rotate: true
+  xy: 159, 255
+  size: 28, 59
+  orig: 28, 59
+  offset: 0, 0
+  index: -1
+belt1
+  rotate: false
+  xy: 208, 89
+  size: 28, 57
+  orig: 28, 57
+  offset: 0, 0
+  index: -1
+body
+  rotate: true
+  xy: 289, 235
+  size: 53, 55
+  orig: 53, 55
+  offset: 0, 0
+  index: -1
+bodyA1
+  rotate: true
+  xy: 233, 43
+  size: 44, 55
+  orig: 47, 56
+  offset: 0, 1
+  index: -1
+bodyA2
+  rotate: false
+  xy: 289, 182
+  size: 52, 51
+  orig: 52, 51
+  offset: 0, 0
+  index: -1
+body_B1
+  rotate: true
+  xy: 259, 5
+  size: 36, 54
+  orig: 36, 55
+  offset: 0, 1
+  index: -1
+crown
+  rotate: false
+  xy: 238, 147
+  size: 22, 29
+  orig: 22, 29
+  offset: 0, 0
+  index: -1
+earB
+  rotate: false
+  xy: 281, 290
+  size: 56, 59
+  orig: 56, 59
+  offset: 0, 0
+  index: -1
+eff_shadow
+  rotate: true
+  xy: 178, 58
+  size: 52, 26
+  orig: 52, 26
+  offset: 0, 0
+  index: -1
+eraA
+  rotate: false
+  xy: 222, 287
+  size: 57, 62
+  orig: 58, 62
+  offset: 1, 0
+  index: -1
+eyeE
+  rotate: false
+  xy: 206, 58
+  size: 25, 29
+  orig: 25, 31
+  offset: 0, 1
+  index: -1
+footA
+  rotate: false
+  xy: 262, 171
+  size: 25, 36
+  orig: 25, 36
+  offset: 0, 0
+  index: -1
+footB
+  rotate: false
+  xy: 192, 2
+  size: 37, 33
+  orig: 37, 33
+  offset: 0, 0
+  index: -1
+handA
+  rotate: false
+  xy: 231, 9
+  size: 26, 27
+  orig: 26, 28
+  offset: 0, 1
+  index: -1
+handA_1
+  rotate: true
+  xy: 289, 139
+  size: 41, 44
+  orig: 41, 44
+  offset: 0, 0
+  index: -1
+handA_2
+  rotate: true
+  xy: 238, 109
+  size: 36, 46
+  orig: 36, 46
+  offset: 0, 0
+  index: -1
+handB
+  rotate: false
+  xy: 290, 67
+  size: 24, 28
+  orig: 24, 28
+  offset: 0, 0
+  index: -1
+handB_1
+  rotate: false
+  xy: 177, 37
+  size: 30, 19
+  orig: 30, 19
+  offset: 0, 0
+  index: -1
+handB_2
+  rotate: true
+  xy: 286, 97
+  size: 40, 36
+  orig: 40, 36
+  offset: 0, 0
+  index: -1
+head
+  rotate: true
+  xy: 159, 285
+  size: 64, 61
+  orig: 64, 61
+  offset: 0, 0
+  index: -1
+headmask
+  rotate: true
+  xy: 93, 111
+  size: 67, 57
+  orig: 67, 57
+  offset: 0, 0
+  index: -1
+legAD
+  rotate: true
+  xy: 220, 259
+  size: 24, 67
+  orig: 24, 67
+  offset: 0, 0
+  index: -1
+legAU
+  rotate: true
+  xy: 172, 213
+  size: 40, 88
+  orig: 40, 89
+  offset: 0, 1
+  index: -1
+legBD
+  rotate: true
+  xy: 172, 193
+  size: 18, 68
+  orig: 20, 69
+  offset: 1, 1
+  index: -1
+legBU
+  rotate: true
+  xy: 93, 75
+  size: 34, 83
+  orig: 34, 85
+  offset: 0, 2
+  index: -1
+neck
+  rotate: true
+  xy: 209, 38
+  size: 18, 22
+  orig: 18, 22
+  offset: 0, 0
+  index: -1
+pelvis
+  rotate: true
+  xy: 97, 13
+  size: 60, 42
+  orig: 60, 42
+  offset: 0, 0
+  index: -1
+pelvisD
+  rotate: false
+  xy: 82, 193
+  size: 88, 60
+  orig: 88, 60
+  offset: 0, 0
+  index: -1
+weaponAb1
+  rotate: true
+  xy: 262, 147
+  size: 22, 20
+  orig: 22, 20
+  offset: 0, 0
+  index: -1
+weaponAb1_S
+  rotate: false
+  xy: 242, 178
+  size: 18, 33
+  orig: 19, 34
+  offset: 0, 1
+  index: -1
+weaponM01
+  rotate: false
+  xy: 82, 255
+  size: 75, 94
+  orig: 75, 94
+  offset: 0, 0
+  index: -1
+weaponM02
+  rotate: true
+  xy: 2, 75
+  size: 100, 89
+  orig: 100, 89
+  offset: 0, 0
+  index: -1
+weaponM03
+  rotate: true
+  xy: 2, 7
+  size: 66, 93
+  orig: 66, 93
+  offset: 0, 0
+  index: -1
+weaponM04
+  rotate: false
+  xy: 2, 177
+  size: 78, 172
+  orig: 78, 172
+  offset: 0, 0
+  index: -1
+weaponM041
+  rotate: false
+  xy: 82, 180
+  size: 21, 11
+  orig: 21, 11
+  offset: 0, 0
+  index: -1
+weaponM05
+  rotate: true
+  xy: 152, 148
+  size: 43, 84
+  orig: 43, 84
+  offset: 0, 0
+  index: -1

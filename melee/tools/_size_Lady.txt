@@ -1,0 +1,7 @@
+EVAL "{\"spine\":\"assets/Lady/4.json\",\"fit\":230,\"anims\":[\"attack\",\"battle_idle\",\"death\",\"enter\",\"hit\",\"idle\",\"skill1\",\"skill2\",\"ultimate\"],\"fxAnims\":[],\"att\":[[\"shadow\",13,13,0,0],[\"hair_back\",-15,41,-197,-139],[\"hair_back_2\",-14,-3,-182,-141],[\"hair_back_2\",-21,-9,-186,-144],[\"hair_back_1\",15,35,-198,-156],[\"armBD\",-39,-6,-132,-98],[\"handB\",-52,-29,-122,-99],[\"armBU\",-15,8,-163,-124],[\"footB\",-30,-30,-9,-9],[\"legBD\",-49,-23,-76,-7],[\"legBU\",-49,14,-124,-59],[\"pelvis\",-10,39,-127,-90],[\"footA\",80,80,-13,-13],[\"legAD\",30,87,-55,-7],[\"legAU\",8,46,-113,-41],[\"skirt\",-27,44,-134,-88],[\"hoodB\",-13,19,-180,-156],[\"neak\",4,4,-165,-165],[\"body\",-14,23,-173,-118],[\"head\",-26,25,-223,-166],[\"mouth\",-9,-9,-174,-174],[\"eye\",-23,8,-195,-174],[\"hair_front\",-20,-4,-209,-185],[\"gun_3\",-40,-40,-127,-127],[\"armAU\",-1,26,-167,-128],[\"armAD\",-28,14,-141,-106],[\"handA\",-44,-18,-122,-101],[\"gun\",-79,-25,-144,-98]]}"
+saved tools/v_size_Lady.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?p=assets/Lady/4.json:140:1
+  at http://127.0.0.1:8123/melee/index.html?p=assets/Lady/4.json:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

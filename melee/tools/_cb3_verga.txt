@@ -1,0 +1,9 @@
+EVAL "{\"char\":\"verga\",\"dist\":185,\"moves\":{\"atk\":{\"dmg\":78,\"fwd\":519,\"ph\":\"\"},\"sp1\":{\"dmg\":145,\"fwd\":576,\"ph\":\"\"},\"sp2\":{\"dmg\":158,\"fwd\":642,\"ph\":\"\"},\"sp3\":{\"dmg\":212,\"fwd\":920,\"ph\":\"\"}}}"
+saved tools/v_cb3_verga.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?screen=battle&char=verga&cpu=kate&dist=185:140:1
+  at http://127.0.0.1:8123/melee/index.html?screen=battle&char=verga&cpu=kate&dist=185:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

@@ -200,10 +200,12 @@ function runFacing(charIdx) {
     }));
 }
 
-runFight(0).then(() => runFight(1)).then(() => runFight(2))
-  .then(() => runCross(0, 1)).then(() => runCross(1, 0))
-  .then(() => runCross(2, 0)).then(() => runCross(0, 2))
-  .then(() => runFacing(1)).then(() => runFacing(2)).then(() => {
+let chain = Promise.resolve();
+M.CHARS.forEach((c, i) => { chain = chain.then(() => runFight(i)); });
+[[0, 3], [3, 0], [1, 4], [4, 1], [2, 5], [5, 2], [6, 7], [7, 6], [3, 6], [7, 1]]
+  .forEach(([p, c]) => { chain = chain.then(() => runCross(p, c)); });
+M.CHARS.forEach((c, i) => { chain = chain.then(() => runFacing(i)); });
+chain.then(() => {
   let fail = 0;
   for (const [n, pass, extra] of assert) {
     console.log((pass ? 'PASS  ' : 'FAIL  ') + n + (extra !== undefined ? '  [' + extra + ']' : ''));
