@@ -178,25 +178,51 @@ function runCross(pIdx, cIdx) {
     }));
 }
 
-/* 朝向跟随左右操作，松手保持 */
+/* 朝向跟随左右操作，松手回身面向对手 */
 function runFacing(charIdx) {
   const char = M.CHARS[charIdx];
   char.boundsIgnore = null;
   return M.loadCharData(char).then(() =>
     M.Battle.start({ char, scene, diff: 1, onEnd: () => {} }).then(() => {
-      const st = M.Battle.state(), p = st.fighters[0];
+      const st = M.Battle.state(), p = st.fighters[0], e = st.fighters[1];
       for (let i = 0; i < 120; i++) M.Battle.update(1 / 60);
       const src = fakeSrc((char.spells || []).length);
       p.src = src;
+      e.x = p.x + 260; e.z = p.z;                         // 钉住对手，让期望朝向可算
       src.st.mx = -1; for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
       ok(char.name + ' · 朝向 · 左移翻向左', p.face === -1, p.face);
-      src.st.mx = 0; p.x -= 400;                        // 移开对手，排除自动转向的干扰
+      src.st.mx = 0; p.face = -1;                         // 背对对手松手
       for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
-      ok(char.name + ' · 朝向 · 松手保持', p.face === -1, p.face);
+      ok(char.name + ' · 朝向 · 松手回身朝对手', p.face === (e.x > p.x ? 1 : -1), p.face);
       src.st.mx = 1; for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
       ok(char.name + ' · 朝向 · 右移翻向右', p.face === 1, p.face);
       src.st.mx = 0; for (let i = 0; i < 6; i++) M.Battle.update(1 / 60);
       ok(char.name + ' · 朝向 · 静止仍向右', p.face === 1, p.face);
+    }));
+}
+
+/* 背对对手、贴着对手出招也要打得到（判定用中心横向距，不回身就是整段落空） */
+function runBackHit(charIdx) {
+  const char = M.CHARS[charIdx];
+  char.boundsIgnore = null;
+  return M.loadCharData(char).then(() =>
+    M.Battle.start({ char, scene, diff: 1, onEnd: () => {} }).then(() => {
+      const st = M.Battle.state(), p = st.fighters[0], e = st.fighters[1];
+      for (let i = 0; i < 120; i++) M.Battle.update(1 / 60);
+      const src = fakeSrc((char.spells || []).length);
+      p.src = src;
+      e.src.think = function () {};
+      const nil = { mx: 0, my: 0, atk: false, sp: [] };
+      e.src.read = () => nil; e.src.clear = function () {};
+      e.hp = M.CFG.HP; p.hp = M.CFG.HP;
+      e.x = p.x + 150; e.z = p.z + 26;                    // 同一条水平线附近
+      p.face = -1;                                        // 起手瞬间背对对手
+      src.st.atk = true;
+      for (let i = 0; i < 90 && (p.state === 'atk' || p.state === 'sp' || p.state === 'idle') && e.hp === M.CFG.HP; i++) {
+        e.x = Math.max(e.x, p.x + 140);
+        M.Battle.update(1 / 60);
+      }
+      ok(char.name + ' · 背对起手能命中', e.hp < M.CFG.HP, 'hp=' + e.hp + ' face=' + p.face);
     }));
 }
 
@@ -205,6 +231,7 @@ M.CHARS.forEach((c, i) => { chain = chain.then(() => runFight(i)); });
 [[0, 3], [3, 0], [1, 4], [4, 1], [2, 5], [5, 2], [6, 7], [7, 6], [3, 6], [7, 1], [8, 0], [2, 8]]
   .forEach(([p, c]) => { chain = chain.then(() => runCross(p, c)); });
 M.CHARS.forEach((c, i) => { chain = chain.then(() => runFacing(i)); });
+M.CHARS.forEach((c, i) => { chain = chain.then(() => runBackHit(i)); });
 chain.then(() => {
   let fail = 0;
   for (const [n, pass, extra] of assert) {

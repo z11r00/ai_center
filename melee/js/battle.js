@@ -134,16 +134,27 @@
 
   /* ---------- 招式 ---------- */
   /* 起手吸附：泳道差在 ASSIST 内自动对齐，避免「明明贴着却全打空」；
-   * 差得多说明对手真的走位躲开了，仍然落空。 */
-  function laneAssist(f) {
-    var dz = other(f).z - f.z;
-    if (Math.abs(dz) <= C.ASSIST) f.z = U.clamp(f.z + dz * .75, 0, C.DEPTH);
+   * 差得多说明对手真的走位躲开了，仍然落空。起手吸一次，进判定段再吸一次
+   * （起手之后对手沿纵深漂出的那十几像素，就是「同一水平线却打空」的来源）。 */
+  function laneAssist(f, def, k) {
+    def = def || other(f);
+    var dz = def.z - f.z;
+    if (Math.abs(dz) > C.ASSIST) return;
+    f.z = U.clamp(f.z + dz * (k == null ? .75 : k), 0, C.DEPTH);
+  }
+
+  /* 判定用的是中心横向距，背对对手就整段落空——出招瞬间按对手方位定向。
+   * 留 ±4 死区：贴身时不来回抖。 */
+  function aimAt(f, def) {
+    var dx = def.x - f.x;
+    if (dx > 4) f.face = 1; else if (dx < -4) f.face = -1;
   }
 
   function startAtk(f, step) {
     var table = f.char.atk || MOVES.atk;
     f.state = 'atk'; f.st = 0; f.step = step; f.move = table[step];
     f.applied = [];
+    aimAt(f, other(f));
     laneAssist(f);
     f.actor.play('attack');
     f.actor.rate(f.move.dur);
@@ -154,6 +165,7 @@
     if (!sp) return;
     f.state = 'sp'; f.st = 0; f.step = 0; f.spell = i; f.move = sp;
     f.applied = [];
+    aimAt(f, other(f));
     laneAssist(f);
     f.energy = Math.max(0, f.energy - sp.cost);
     setBar('en', f.side, f.energy / C.ENERGY_MAX);
@@ -230,20 +242,23 @@
       f.x += f.face * mv.lunge / mv.dur * dt * .8;
       f.x = U.clamp(f.x, C.X_MIN, C.X_MAX);
     }
+    var def = other(f);
     for (var i = 0; i < mv.hits.length; i++) {
       if (f.applied[i]) continue;
       var h = mv.hits[i];
-      if (f.st >= h.at && f.st <= h.to) {
-        var def = other(f);
-        if (def.state === 'ko') { f.applied[i] = true; continue; }
-        if (inRange(f, def, h)) {
-          f.applied[i] = true;
-          applyHit(f, def, h, f.state === 'sp');
-        } else if (Math.abs(def.x - f.x) <= h.range && Math.abs(def.z - f.z) > C.DEPTH_HIT) {
-          f.applied[i] = true;              // 横向到位、纵深差一个泳道：给个明确的落空反馈
-          M.FX.text(def.x, groundY(def.z) - 168 * depthScale(def.z), '闪避', 0x9ad8ff, 22);
-        }
-      } else if (f.st > h.to) f.applied[i] = true;
+      /* 窗口按 prev~f.st 这段区间算，不按采样点算：掉帧时一帧就能跨过整个判定段 */
+      if (prev > h.to) { f.applied[i] = true; continue; }
+      if (f.st < h.at) continue;
+      if (def.state === 'ko') { f.applied[i] = true; continue; }
+      /* 进判定段时再吸一次泳道：起手吸附之后，对手还能沿纵深漂出容差 */
+      if (prev < h.at) laneAssist(f, def, .75);
+      if (inRange(f, def, h)) {
+        f.applied[i] = true;
+        applyHit(f, def, h, f.state === 'sp');
+      } else if (Math.abs(def.x - f.x) <= h.range && Math.abs(def.z - f.z) > C.DEPTH_HIT) {
+        f.applied[i] = true;              // 横向到位、纵深差一个泳道：给个明确的落空反馈
+        M.FX.text(def.x, groundY(def.z) - 168 * depthScale(def.z), '闪避', 0x9ad8ff, 22);
+      }
     }
     /* 连段：判定段之后按攻击键接下一段 */
     if (allowChain && f.state === 'atk' && f.step < (f.char.atk || MOVES.atk).length - 1 && f.st > mv.chainAfter) {
@@ -310,8 +325,9 @@
       f.actor.play('idle', true);
       f.actor.timeScale = 1;
     }
-    /* 朝向跟着左右操作走（清版动作的做法）：静止时保持上一个朝向，进场默认朝右 */
+    /* 朝向跟着左右操作走（清版动作的做法）：松手就转向对手，免得贴着人却背对着打空 */
     if (mx < -.08) f.face = -1; else if (mx > .08) f.face = 1;
+    else aimAt(f, other(f));
 
     /* 多段大招：按下的那一列里，怒气够的最先起手 */
     var spIdx = -1;
