@@ -1,0 +1,6 @@
+EVAL "{\"spine\":\"assets/Tom/8.json\",\"fit\":230,\"anims\":[\"attack\",\"battle_idle\",\"death\",\"enter\",\"hit\",\"idle\",\"skill1\",\"skill2\",\"ultimate\"],\"fxAnims\":[\"attack\",\"battle_idle\",\"death\",\"enter\",\"hit\",\"idle\",\"skill1\",\"skill2\",\"ultimate\"],\"att\":[[\"eff_shadow\",13,13,11,11],[\"handB_1\",-8,-8,-153,-153],[\"armBD_1\",-23,-23,-159,-159],[\"footB\",6,6,-7,-7],[\"footA\",12,12,0,0],[\"eyeballA\",25,25,-228,-228],[\"eyeballB\",5,5,-229,-229],[\"weapon02\",-2,-2,-199,-199],[\"eff_05\",-5,-5,-272,-272],[\"handA\",12,12,-162,-162],[\"weapon04\",-18,-18,-182,-182],[\"weapon04\",-21,-21,-163,-163],[\"weapon04\",-14,-14,-204,-204]]}"
+saved tools/v_size_tom.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?p=assets/Tom/8.json&e=assets/Tom/8_effect.json&h=230:140:1
+  at http://127.0.0.1:8123/melee/index.html?p=assets/Tom/8.json&e=assets/Tom/8_effect.json&h=230:139

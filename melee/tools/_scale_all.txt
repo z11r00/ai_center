@@ -1,0 +1,18 @@
+EVAL "[{\"id\":\"dante\",\"cfgH\":236,\"stanceH\":1766,\"all\":[-111,105,-235,-1],\"body\":[-111,105,-235,-1]},{\"id\":\"kate\",\"cfgH\":232,\"stanceH\":293,\"all\":[-34,177,-232,9],\"body\":[-34,50,-232,0]},{\"id\":\"tia\",\"cfgH\":230,\"stanceH\":228,\"all\":[-248,85,-227,12],\"body\":[-78,85,-227,-1]},{\"id\":\"verga\",\"cfgH\":234,\"stanceH\":197,\"all\":[-79,102,-221,35],\"body\":[-69,67,-221,0]},{\"id\":\"nero\",\"cfgH\":236,\"stanceH\":287,\"all\":[-54,55,-232,0],\"body\":[-54,55,-232,0]},{\"id\":\"lady\",\"cfgH\":228,\"stanceH\":250,\"all\":[-98,73,-221,7],\"body\":[-70,73,-221,0]},{\"id\":\"lolita\",\"cfgH\":224,\"stanceH\":296,\"all\":[-77,126,-267,3],\"body\":[-54,50,-223,0]},{\"id\":\"jimmy\",\"cfgH\":238,\"stanceH\":285,\"all\":[-161,48,-297,13],\"body\":[-103,48,-246,0]},{\"id\":\"tom\",\"cfgH\":196,\"stanceH\":234,\"all\":[-32,44,-262,9],\"body\":[-21,44,-226,4]}]"
+saved tools/v_scale_all2.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html:140:1
+  at http://127.0.0.1:8123/melee/index.html:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

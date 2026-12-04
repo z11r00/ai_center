@@ -1,4 +1,4 @@
-import json, re, glob
+import json, re, glob, sys
 
 def load(p):
     s = open(p, encoding='utf-8').read().split('\n')[0]
@@ -12,7 +12,7 @@ def rows_of(v):
         out.append((int(pct), -int(a), int(b), int(c.lstrip('b'))))
     return out
 
-for f in sorted(glob.glob('tools/_scan_*.txt')):
+for f in (sys.argv[1:] or sorted(glob.glob('tools/_scan_*.txt'))):
     d = load(f)
     name = f.split('_')[-1][:-4]
     print('==', name, 'stance', d['stance'], 'idle body', d['idle']['body'])

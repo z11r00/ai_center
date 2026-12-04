@@ -125,7 +125,7 @@
   }
 
   /* ---------- 角色卡 ---------- */
-  var KEYS = ['1', '2', '3'];
+  var SPELL_KEYS = ['K', 'L', ';'];      // 与 input.js 的主键位一致，数字 1/2/3 同效
 
   var pinnedCpu = null;
 
@@ -144,7 +144,6 @@
         d.innerHTML = '<div class="cname">' + c.name + '</div><div class="ctitle">' + c.title + '</div>' +
           '<div class="stat"><span>攻击</span><span>' + st[0] + '</span></div>' +
           '<div class="stat"><span>速度</span><span>' + st[1] + '</span></div>' +
-          '<div class="stat"><span>体力</span><span>' + M.CFG.HP + '</span></div>' +
           '<div class="stat"><span>大招</span><span>' + (c.spells || []).length + ' 段</span></div>';
         d.onclick = function () {
           sel.char = c;
@@ -197,12 +196,13 @@
   /* ---------- 战斗 ---------- */
   function buildSpellBtns(char) {
     var box = $('spellBtns'), list = char.spells || [];
+    var kb = !(M.Orient.touch && M.Orient.touch());
     box.innerHTML = '';
     list.forEach(function (sp, i) {
       var b = document.createElement('button');
       b.className = 'skill sp sp' + (i + 1);
       b.dataset.sp = i;
-      b.innerHTML = '<b>' + sp.name + '</b><small>' + (KEYS[i] || '') + ' · ' + sp.cost + '</small>';
+      b.innerHTML = '<b>' + sp.name + '</b><small>' + (kb ? SPELL_KEYS[i] + ' · ' : '') + sp.cost + '</small>';
       box.appendChild(b);
     });
     M.Input.setSpellSlots(list.length);

@@ -202,7 +202,7 @@ function runFacing(charIdx) {
 
 let chain = Promise.resolve();
 M.CHARS.forEach((c, i) => { chain = chain.then(() => runFight(i)); });
-[[0, 3], [3, 0], [1, 4], [4, 1], [2, 5], [5, 2], [6, 7], [7, 6], [3, 6], [7, 1]]
+[[0, 3], [3, 0], [1, 4], [4, 1], [2, 5], [5, 2], [6, 7], [7, 6], [3, 6], [7, 1], [8, 0], [2, 8]]
   .forEach(([p, c]) => { chain = chain.then(() => runCross(p, c)); });
 M.CHARS.forEach((c, i) => { chain = chain.then(() => runFacing(i)); });
 chain.then(() => {

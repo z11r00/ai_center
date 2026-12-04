@@ -1,0 +1,132 @@
+
+8_effect.png
+size: 260,260
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dust_after
+  rotate: false
+  xy: 18, 148
+  size: 99, 110
+  orig: 101, 112
+  offset: 1, 0
+  index: -1
+eff_01
+  rotate: false
+  xy: 119, 205
+  size: 97, 53
+  orig: 97, 53
+  offset: 0, 0
+  index: -1
+eff_02
+  rotate: true
+  xy: 135, 85
+  size: 62, 33
+  orig: 62, 33
+  offset: 0, 0
+  index: -1
+eff_03
+  rotate: false
+  xy: 218, 221
+  size: 37, 37
+  orig: 37, 37
+  offset: 0, 0
+  index: -1
+eff_04_1
+  rotate: false
+  xy: 147, 27
+  size: 24, 56
+  orig: 24, 56
+  offset: 0, 0
+  index: -1
+eff_04_2
+  rotate: true
+  xy: 2, 2
+  size: 19, 52
+  orig: 19, 52
+  offset: 0, 0
+  index: -1
+eff_04_3
+  rotate: false
+  xy: 202, 42
+  size: 19, 45
+  orig: 19, 45
+  offset: 0, 0
+  index: -1
+eff_04_4
+  rotate: false
+  xy: 173, 43
+  size: 27, 44
+  orig: 27, 44
+  offset: 0, 0
+  index: -1
+eff_Light00
+  rotate: false
+  xy: 223, 105
+  size: 35, 35
+  orig: 35, 35
+  offset: 0, 0
+  index: -1
+eff_Sline
+  rotate: true
+  xy: 95, 76
+  size: 70, 38
+  orig: 70, 38
+  offset: 0, 0
+  index: -1
+eff_beam01
+  rotate: false
+  xy: 177, 142
+  size: 47, 61
+  orig: 47, 61
+  offset: 0, 0
+  index: -1
+eff_circle
+  rotate: false
+  xy: 95, 24
+  size: 50, 50
+  orig: 50, 50
+  offset: 0, 0
+  index: -1
+eff_pati01
+  rotate: false
+  xy: 170, 89
+  size: 51, 51
+  orig: 51, 51
+  offset: 0, 0
+  index: -1
+eff_trail
+  rotate: true
+  xy: 18, 30
+  size: 116, 75
+  orig: 116, 76
+  offset: 0, 1
+  index: -1
+weapon01
+  rotate: false
+  xy: 2, 23
+  size: 14, 235
+  orig: 15, 236
+  offset: 0, 1
+  index: -1
+weapon02
+  rotate: true
+  xy: 147, 2
+  size: 23, 44
+  orig: 23, 44
+  offset: 0, 0
+  index: -1
+weapon03
+  rotate: true
+  xy: 119, 149
+  size: 54, 56
+  orig: 55, 56
+  offset: 0, 0
+  index: -1
+weapon04
+  rotate: false
+  xy: 223, 82
+  size: 20, 21
+  orig: 20, 21
+  offset: 0, 0
+  index: -1

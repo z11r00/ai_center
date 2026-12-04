@@ -489,6 +489,65 @@
           ]
         }
       ]
+    },
+    {
+      id: 'tom',
+      name: 'Tom',
+      title: '黑纱 · 十架',
+      unlocked: true,
+      spine: 'assets/Tom/8.json',
+      effect: 'assets/Tom/8_effect.json',
+      anims: {
+        idle: 'battle_idle',
+        walk: 'idle',
+        attack: 'attack',
+        sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
+        hurt: 'hit', ko: 'death'
+      },
+      faceDefault: -1,      // 资源朝左：十架杖与紫色光束都在 -x 一侧
+      speed: 270,
+      depthSpeed: 92,
+      height: 196,         // 3.7 资源量到的 stance 只到眼睛，按 tools/char_scale.js 的实渲身高折算
+      weight: .96,
+      tint: 0xa94dff,
+      stars: ['★★★★', '★★'],
+      anchorFix: { dx: 0, dy: 0 },
+      boundsIgnore: '^(eff_|shadow|dust)',
+      /* Spine 3.7 导出、部件全是 mesh，区域附件量不到尺寸，曲线改用 tools/char_reach.js 量（身体取 body 骨骼）。
+       * 平A 前 55% 只是举杖，63% 之后杖身横扫到 216，判定压在 65%~88%；
+       * 十字焰 18%~30% 杖头亮起，75% 后白色新月离手飞到 480 开外，末段留一次远距离判定；
+       * 紫曜爆 8%~13% 抬手引球，55% 起紫球在身前炸开并一路推到 88%；
+       * 长夜炮 38%~60% 是把光往身后收（蓄力），63% 光束出手后能铺满整屏，判定铺三段吃满。 */
+      atk: [
+        { dur: .62, hits: [{ at: .40, to: .55, dmg: 58, range: 178, kb: 54, hs: .07 }], lunge: 42, chainAfter: .40 },
+        { dur: .58, hits: [{ at: .38, to: .52, dmg: 50, range: 174, kb: 48, hs: .07 }], lunge: 50, chainAfter: .38 },
+        { dur: .74, hits: [{ at: .46, to: .64, dmg: 78, range: 190, kb: 132, hs: .12 }], lunge: 62, chainAfter: .99 }
+      ],
+      spells: [
+        {
+          name: '十字焰', cost: 40, dur: 1.5, lunge: 44, flash: .14, zoom: 1.06, slow: .95,
+          hits: [
+            { at: .27, to: .50, dmg: 62, range: 200, kb: 60, hs: .07 },
+            { at: 1.13, to: 1.42, dmg: 92, range: 236, kb: 150, hs: .12 }
+          ]
+        },
+        {
+          name: '紫曜爆', cost: 65, dur: 1.5, lunge: 56, flash: .20, zoom: 1.07, slow: .93,
+          hits: [
+            { at: .12, to: .26, dmg: 56, range: 190, kb: 52, hs: .06 },
+            { at: .83, to: 1.05, dmg: 66, range: 212, kb: 70, hs: .07 },
+            { at: 1.10, to: 1.32, dmg: 78, range: 226, kb: 168, hs: .13 }
+          ]
+        },
+        {
+          name: '长夜炮', cost: 100, dur: 3.2, lunge: 70, flash: .40, zoom: 1.14, slow: .85,
+          hits: [
+            { at: 2.02, to: 2.30, dmg: 82, range: 226, kb: 54, hs: .06 },
+            { at: 2.40, to: 2.72, dmg: 88, range: 240, kb: 62, hs: .07 },
+            { at: 2.80, to: 3.15, dmg: 150, range: 258, kb: 224, hs: .18 }
+          ]
+        }
+      ]
     }
   ];
 

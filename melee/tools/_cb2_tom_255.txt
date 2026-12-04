@@ -1,0 +1,7 @@
+EVAL "{\"char\":\"tom\",\"dist\":255,\"moves\":{\"atk\":{\"dmg\":0,\"fwd\":448,\"ph\":\"\"},\"sp1\":{\"dmg\":0,\"fwd\":446,\"ph\":\"\"},\"sp2\":{\"dmg\":0,\"fwd\":402,\"ph\":\"\"},\"sp3\":{\"dmg\":150,\"fwd\":424,\"ph\":\"\"}}}"
+saved tools/v_cb2_tom_255.png (844x390)
+ERRORS
+ReferenceError: btf is not defined
+    at http://127.0.0.1:8123/melee/index.html?screen=battle&char=tom&cpu=verga&diff=2&dist=255:140:1
+  at http://127.0.0.1:8123/melee/index.html?screen=battle&char=tom&cpu=verga&diff=2&dist=255:139
+Unsupported skeleton data, 3.8.75 is deprecated, please export with a newer version of Spine.

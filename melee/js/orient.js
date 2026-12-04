@@ -27,6 +27,7 @@
     D.h = f ? vw : vh;
     b.classList.toggle('ls', f);
     b.classList.toggle('short', D.h <= 420);
+    b.classList.toggle('touch', !!(mqTouch && mqTouch.matches));
     b.style.setProperty('--ls-w', vh + 'px');
     b.style.setProperty('--ls-h', vw + 'px');
     b.style.setProperty('--lvw', (D.w / 100) + 'px');
@@ -57,6 +58,7 @@
     onChange: function (cb) { cbs.push(cb); },
     state: function () { return D; },
     forced: function () { return D.forced; },
+    touch: function () { return !!(mqTouch && mqTouch.matches); },
     w: function () { return D.w; },
     h: function () { return D.h; },
 
