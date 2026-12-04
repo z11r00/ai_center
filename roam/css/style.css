@@ -1,0 +1,228 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red: #d94f3d;
+  --amber: #d9a441;
+  --violet: #8b6cc4;
+  --ink: #0d0f12;
+  --paper: #e8e2d4;
+}
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--ink);
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--paper);
+}
+
+.hidden { display: none !important; }
+
+/* ---------- HOME ---------- */
+#home {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+}
+.home-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg, rgba(13,15,18,.96) 0%, rgba(13,15,18,.82) 42%, rgba(13,15,18,.35) 100%),
+    url('../assets/shigurui/Hero009_Skin04_512.png') no-repeat right center;
+  background-size: cover;
+  filter: saturate(.7) contrast(1.05);
+  opacity: .9;
+}
+.vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 40% 50%, transparent 25%, rgba(0,0,0,.75) 100%);
+}
+.home-content {
+  position: relative; z-index: 2;
+  margin-left: -18%; max-width: 640px; padding: 0 32px;
+}
+.brand-line {
+  font-size: 11px; letter-spacing: .42em; color: var(--amber);
+  font-weight: 600; margin-bottom: 18px;
+}
+.title {
+  font-size: clamp(72px, 11vw, 148px); line-height: .9;
+  font-weight: 800; letter-spacing: -.04em;
+  color: var(--paper);
+  text-shadow: 0 6px 40px rgba(0,0,0,.6);
+}
+.title-dot { color: var(--red); }
+.subtitle {
+  margin-top: 10px; font-size: 26px; letter-spacing: .7em;
+  font-weight: 300; color: #b9b2a3;
+}
+.divider {
+  width: 68px; height: 3px; background: var(--red);
+  margin: 30px 0 24px;
+}
+.tagline {
+  font-size: 15px; line-height: 2; color: #a9a294;
+  margin-bottom: 38px; font-weight: 300;
+}
+.start-btn {
+  display: inline-flex; align-items: center; gap: 26px;
+  padding: 17px 34px; cursor: pointer;
+  background: var(--red); color: #fff;
+  border: none; border-radius: 2px;
+  font-size: 16px; font-weight: 600; letter-spacing: .25em;
+  box-shadow: 0 10px 30px rgba(217,79,61,.3);
+  transition: transform .18s, box-shadow .18s, background .18s;
+}
+.start-btn:hover {
+  transform: translateY(-3px);
+  background: #e85d49;
+  box-shadow: 0 16px 40px rgba(217,79,61,.45);
+}
+.start-btn:active { transform: translateY(0); }
+.btn-arrow { font-size: 20px; transition: transform .18s; }
+.start-btn:hover .btn-arrow { transform: translateX(6px); }
+.controls-hint {
+  display: flex; flex-wrap: wrap; gap: 22px;
+  margin-top: 34px; font-size: 12px; color: #8b8579;
+}
+.controls-hint b { color: var(--paper); font-weight: 600; }
+.cast {
+  display: flex; flex-wrap: wrap; gap: 22px;
+  margin-top: 20px; font-size: 11px; color: #777165;
+}
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+.dot-red { background: var(--red); }
+.dot-violet { background: var(--violet); }
+.dot-amber { background: var(--amber); }
+.version {
+  position: absolute; right: 28px; bottom: 22px; z-index: 2;
+  font-size: 10px; letter-spacing: .2em; color: #5a564e;
+}
+
+/* ---------- LOADING ---------- */
+#loading {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(13,15,18,.94);
+}
+.loading-box { width: min(440px, 80vw); text-align: center; }
+.loading-title { font-size: 18px; letter-spacing: .2em; margin-bottom: 20px; }
+.loading-bar {
+  height: 3px; background: #2a2d31; overflow: hidden; border-radius: 2px;
+}
+#loadingFill {
+  height: 100%; width: 0%; background: var(--red);
+  transition: width .25s;
+}
+.loading-text { margin-top: 12px; font-size: 11px; color: #8b8579; letter-spacing: .12em; }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: fixed; inset: 0; z-index: 20; pointer-events: none;
+}
+.hud-top-left { position: absolute; top: 26px; left: 30px; }
+.hud-name { font-size: 20px; font-weight: 700; letter-spacing: .15em; }
+.hud-name span { font-size: 13px; font-weight: 300; color: #9a9386; letter-spacing: .3em; }
+.hud-loc { margin-top: 6px; font-size: 11px; color: #8b8579; letter-spacing: .12em; }
+.hud-top-right {
+  position: absolute; top: 28px; right: 30px; text-align: right;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hud-key { font-size: 11px; color: #8b8579; letter-spacing: .08em; }
+.hud-key b { color: var(--paper); font-weight: 600; }
+.crosshair {
+  position: absolute; left: 50%; top: 50%;
+  width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+  border: 1px solid rgba(232,226,212,.6); border-radius: 50%;
+}
+.hud-bottom { position: absolute; bottom: 28px; left: 30px; }
+.hud-status {
+  font-size: 12px; letter-spacing: .12em; color: #b9b2a3;
+  background: rgba(13,15,18,.55); padding: 8px 14px; border-left: 2px solid var(--red);
+}
+.hud-status span { color: var(--amber); margin-left: 10px; }
+
+/* ---------- CANVAS ---------- */
+#gameCanvas { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* ---------- MOBILE CONTROLS ---------- */
+#mobileControls {
+  position: fixed; inset: 0; z-index: 25; pointer-events: none;
+}
+#joystick {
+  position: absolute; left: 26px; bottom: 30px;
+  width: 132px; height: 132px; pointer-events: auto;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.joy-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(232,226,212,.28);
+  box-shadow: inset 0 0 24px rgba(0,0,0,.25);
+}
+.joy-ring::before, .joy-ring::after {
+  content: ''; position: absolute; background: rgba(232,226,212,.15);
+}
+.joy-ring::before { left: 50%; top: 14%; width: 1px; height: 72%; }
+.joy-ring::after { top: 50%; left: 14%; height: 1px; width: 72%; }
+.joy-knob {
+  position: absolute; left: 50%; top: 50%;
+  width: 54px; height: 54px; margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: rgba(217,79,61,.55);
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 4px 18px rgba(0,0,0,.4);
+}
+#actionButtons {
+  position: absolute; right: 26px; bottom: 34px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  pointer-events: none;
+}
+.action-btn {
+  pointer-events: auto; touch-action: none;
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; color: #fff; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.action-btn.attack {
+  width: 84px; height: 84px; font-size: 26px;
+  background: rgba(217,79,61,.6);
+  border: 2px solid rgba(255,255,255,.55);
+  box-shadow: 0 6px 22px rgba(217,79,61,.35);
+}
+.action-btn.view {
+  width: 54px; height: 54px; font-size: 16px;
+  background: rgba(30,34,40,.5);
+  border: 1px solid rgba(232,226,212,.4);
+}
+.action-btn.greet {
+  width: 54px; height: 54px; font-size: 16px;
+  background: rgba(217,164,65,.5);
+  border: 1px solid rgba(255,255,255,.45);
+}
+.sub-actions { display: flex; gap: 12px; pointer-events: none; }
+.action-btn:active { transform: scale(.92); filter: brightness(1.25); }
+.mobile-hint {
+  position: absolute; left: 0; right: 0; bottom: 8px;
+  text-align: center; font-size: 10px; letter-spacing: .1em;
+  color: rgba(232,226,212,.4);
+}
+
+/* hide keyboard hints on touch devices */
+body.is-mobile .hud-top-right { display: none; }
+body.is-mobile .hud-bottom { bottom: 172px; left: 22px; }
+body.is-mobile .controls-hint { display: none; }
+body.is-mobile .home-content { margin-left: 0; text-align: center; padding: 0 20px; }
+body.is-mobile .divider { margin-left: auto; margin-right: auto; }
+body.is-mobile .hud-top-left { top: 18px; left: 18px; }
+body.is-mobile .hud-name { font-size: 16px; }
+body.is-mobile .hud-loc { font-size: 10px; }
+
+@media (max-width: 480px) {
+  .title { font-size: 64px; }
+  .subtitle { font-size: 18px; }
+  .tagline { font-size: 13px; }
+  #joystick { width: 116px; height: 116px; left: 18px; bottom: 26px; }
+  .joy-knob { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .action-btn.attack { width: 76px; height: 76px; font-size: 24px; }
+  .action-btn.view { width: 48px; height: 48px; font-size: 14px; }
+}
