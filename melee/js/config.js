@@ -84,8 +84,8 @@
       spine: 'assets/Kate/1.json',
       effect: 'assets/Kate/1_effect.json',   // 特效副骨架，与主体同坐标叠加
       anims: {
-        idle: 'battle_idle',   // 呼吸待机
-        walk: 'idle',          // 武器旋转的移动姿态
+        idle: 'idle',          // 站立待机（停止移动时播放）
+        walk: 'run',           // 左右/上下移动时使用奔跑动画（主副骨架均有 run）
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
         hurt: 'hit', ko: 'death'
@@ -143,7 +143,7 @@
       spine: 'assets/Tia/2.json',
       effect: 'assets/Tia/2_effect.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
@@ -206,7 +206,7 @@
       unlocked: true,
       spine: 'assets/Vergil/5.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
@@ -265,7 +265,7 @@
       spine: 'assets/Nero/3.json',
       effect: 'assets/Nero/3_effect.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
@@ -323,7 +323,7 @@
       unlocked: true,
       spine: 'assets/Lady/4.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
@@ -380,7 +380,7 @@
       spine: 'assets/Lolita/6.json',
       effect: 'assets/Lolita/6_effect.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
@@ -438,7 +438,7 @@
       unlocked: true,
       spine: 'assets/Jimmy/7.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
@@ -498,7 +498,7 @@
       spine: 'assets/Tom/8.json',
       effect: 'assets/Tom/8_effect.json',
       anims: {
-        idle: 'battle_idle',
+        idle: 'idle',          // 站立待机（停止移动时播放）
         walk: 'idle',
         attack: 'attack',
         sp1: 'skill1', sp2: 'skill2', sp3: 'ultimate',
