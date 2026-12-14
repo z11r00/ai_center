@@ -1,0 +1,275 @@
+{
+  "skeleton": {
+    "spine": "3.8.75",
+    "images": "./images/"
+  },
+  "bones": [
+    {
+      "name": "root",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "name": "torso",
+      "parent": "root",
+      "x": 150,
+      "y": 270
+    },
+    {
+      "name": "head",
+      "parent": "torso",
+      "x": 150,
+      "y": 368
+    },
+    {
+      "name": "armL_upper",
+      "parent": "torso",
+      "x": 100,
+      "y": 292
+    },
+    {
+      "name": "armL_lower",
+      "parent": "armL_upper",
+      "x": 92,
+      "y": 230
+    },
+    {
+      "name": "armR_upper",
+      "parent": "torso",
+      "x": 200,
+      "y": 292
+    },
+    {
+      "name": "armR_lower",
+      "parent": "armR_upper",
+      "x": 208,
+      "y": 230
+    },
+    {
+      "name": "legL_upper",
+      "parent": "torso",
+      "x": 128,
+      "y": 182
+    },
+    {
+      "name": "legL_lower",
+      "parent": "legL_upper",
+      "x": 124,
+      "y": 112
+    },
+    {
+      "name": "footL",
+      "parent": "legL_lower",
+      "x": 120,
+      "y": 50
+    },
+    {
+      "name": "legR_upper",
+      "parent": "torso",
+      "x": 172,
+      "y": 182
+    },
+    {
+      "name": "legR_lower",
+      "parent": "legR_upper",
+      "x": 176,
+      "y": 112
+    },
+    {
+      "name": "footR",
+      "parent": "legR_lower",
+      "x": 180,
+      "y": 50
+    }
+  ],
+  "slots": [
+    {
+      "name": "slot-torso",
+      "bone": "torso",
+      "order": 5
+    },
+    {
+      "name": "slot-head",
+      "bone": "head",
+      "order": 8
+    },
+    {
+      "name": "slot-armL_upper",
+      "bone": "armL_upper",
+      "order": 6
+    },
+    {
+      "name": "slot-armL_lower",
+      "bone": "armL_lower",
+      "order": 7
+    },
+    {
+      "name": "slot-armR_upper",
+      "bone": "armR_upper",
+      "order": 6
+    },
+    {
+      "name": "slot-armR_lower",
+      "bone": "armR_lower",
+      "order": 7
+    },
+    {
+      "name": "slot-legL_upper",
+      "bone": "legL_upper",
+      "order": 2
+    },
+    {
+      "name": "slot-legL_lower",
+      "bone": "legL_lower",
+      "order": 2
+    },
+    {
+      "name": "slot-footL",
+      "bone": "footL",
+      "order": 2
+    },
+    {
+      "name": "slot-legR_upper",
+      "bone": "legR_upper",
+      "order": 3
+    },
+    {
+      "name": "slot-legR_lower",
+      "bone": "legR_lower",
+      "order": 3
+    },
+    {
+      "name": "slot-footR",
+      "bone": "footR",
+      "order": 3
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "slot-torso": {
+          "torso": {
+            "type": "region",
+            "path": "./images/part-0.png",
+            "x": 0,
+            "y": -47.25,
+            "width": 165,
+            "height": 135
+          }
+        },
+        "slot-head": {
+          "head": {
+            "type": "region",
+            "path": "./images/part-1.png",
+            "x": 0,
+            "y": -64.4,
+            "width": 149,
+            "height": 161
+          }
+        },
+        "slot-armL_upper": {
+          "armL_upper": {
+            "type": "region",
+            "path": "./images/part-2.png",
+            "x": 0,
+            "y": 32.3,
+            "width": 39,
+            "height": 85
+          }
+        },
+        "slot-armL_lower": {
+          "armL_lower": {
+            "type": "region",
+            "path": "./images/part-3.png",
+            "x": 0,
+            "y": 36.1,
+            "width": 41,
+            "height": 95
+          }
+        },
+        "slot-armR_upper": {
+          "armR_upper": {
+            "type": "region",
+            "path": "./images/part-4.png",
+            "x": 0,
+            "y": 32.3,
+            "width": 39,
+            "height": 85
+          }
+        },
+        "slot-armR_lower": {
+          "armR_lower": {
+            "type": "region",
+            "path": "./images/part-5.png",
+            "x": 0,
+            "y": 36.1,
+            "width": 41,
+            "height": 95
+          }
+        },
+        "slot-legL_upper": {
+          "legL_upper": {
+            "type": "region",
+            "path": "./images/part-6.png",
+            "x": 0,
+            "y": 37.2,
+            "width": 49,
+            "height": 93
+          }
+        },
+        "slot-legL_lower": {
+          "legL_lower": {
+            "type": "region",
+            "path": "./images/part-7.png",
+            "x": 0,
+            "y": 35.6,
+            "width": 43,
+            "height": 89
+          }
+        },
+        "slot-footL": {
+          "footL": {
+            "type": "region",
+            "path": "./images/part-8.png",
+            "x": 0,
+            "y": 15.68,
+            "width": 77,
+            "height": 49
+          }
+        },
+        "slot-legR_upper": {
+          "legR_upper": {
+            "type": "region",
+            "path": "./images/part-9.png",
+            "x": 0,
+            "y": 37.2,
+            "width": 49,
+            "height": 93
+          }
+        },
+        "slot-legR_lower": {
+          "legR_lower": {
+            "type": "region",
+            "path": "./images/part-10.png",
+            "x": 0,
+            "y": 35.6,
+            "width": 43,
+            "height": 89
+          }
+        },
+        "slot-footR": {
+          "footR": {
+            "type": "region",
+            "path": "./images/part-11.png",
+            "x": 0,
+            "y": 15.68,
+            "width": 77,
+            "height": 49
+          }
+        }
+      }
+    }
+  ],
+  "animations": {}
+}

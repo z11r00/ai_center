@@ -1,0 +1,6 @@
+head 4 4
+body 230 4
+eyes 4 162
+aerial 108 162
+arm 370 4
+foot 430 4

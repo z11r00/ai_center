@@ -1,0 +1,17 @@
+{
+  "canvas": { "width": 300, "height": 450 },
+  "parts": {
+    "part-3":  { "name": "torso",       "parent": "root",         "x": 150, "y": 180, "pivotX": 0.5, "pivotY": 0.85, "order": 5 },
+    "part-0":  { "name": "head",        "parent": "torso",        "x": 150, "y": 82,  "pivotX": 0.5, "pivotY": 0.90, "order": 8 },
+    "part-1":  { "name": "armL_upper",  "parent": "torso",        "x": 100, "y": 158, "pivotX": 0.5, "pivotY": 0.12, "order": 6 },
+    "part-4":  { "name": "armL_lower",  "parent": "armL_upper",   "x": 92,  "y": 220, "pivotX": 0.5, "pivotY": 0.12, "order": 7 },
+    "part-2":  { "name": "armR_upper",  "parent": "torso",        "x": 200, "y": 158, "pivotX": 0.5, "pivotY": 0.12, "order": 6 },
+    "part-5":  { "name": "armR_lower",  "parent": "armR_upper",   "x": 208, "y": 220, "pivotX": 0.5, "pivotY": 0.12, "order": 7 },
+    "part-6":  { "name": "legL_upper",  "parent": "torso",        "x": 128, "y": 268, "pivotX": 0.5, "pivotY": 0.10, "order": 2 },
+    "part-8":  { "name": "legL_lower",  "parent": "legL_upper",   "x": 124, "y": 338, "pivotX": 0.5, "pivotY": 0.10, "order": 2 },
+    "part-9":  { "name": "footL",       "parent": "legL_lower",   "x": 120, "y": 400, "pivotX": 0.5, "pivotY": 0.18, "order": 2 },
+    "part-7":  { "name": "legR_upper",  "parent": "torso",        "x": 172, "y": 268, "pivotX": 0.5, "pivotY": 0.10, "order": 3 },
+    "part-10": { "name": "legR_lower",  "parent": "legR_upper",   "x": 176, "y": 338, "pivotX": 0.5, "pivotY": 0.10, "order": 3 },
+    "part-11": { "name": "footR",       "parent": "legR_lower",   "x": 180, "y": 400, "pivotX": 0.5, "pivotY": 0.18, "order": 3 }
+  }
+}

@@ -102,6 +102,14 @@ const PROJECTS = [
     desc: '单机 H5 红中麻将，三档 AI 难度、底分与番数结算、语音与音效。',
     tags: ['H5 游戏', 'Canvas', '原生 JS'],
     cover: 'mahjong/assets/bg_room.jpg'
+  },
+  {
+    path: 'codex/Pico',
+    href: 'codex/Pico/preview.html',
+    name: 'PICO · 小机器人',
+    desc: 'Spine 3.7.94 骨骼动画：程序化生成的 2D 小机器人，自动装配骨架并由 AI 生成 6 组动作（待机/行走/奔跑/跳跃/挥手/攻击），自包含 Canvas 离线预览。',
+    tags: ['Spine 3.7.94', '骨骼动画', 'Canvas', '自动生成'],
+    cover: 'codex/Pico/Pico.png'
   }
 ];
 
@@ -111,7 +119,7 @@ const countEl = document.getElementById('count');
 
 function render(list) {
   grid.innerHTML = list.map(p => `
-    <a class="card" href="${p.path}/index.html">
+    <a class="card" href="${p.href || p.path + '/index.html'}">
       ${p.cover ? `<img class="cover" src="${p.cover}" alt="" loading="lazy">` : ''}
       <div class="body">
         <div class="name">${p.name}</div>

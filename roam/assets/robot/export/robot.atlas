@@ -1,0 +1,89 @@
+robot.png
+size: 169, 632
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+part-1
+rotate: false
+xy: 2, 4
+size: 149, 161
+orig: 149, 161
+offset: 0, 0
+index: -1
+part-0
+rotate: false
+xy: 2, 167
+size: 165, 135
+orig: 165, 135
+offset: 0, 0
+index: -1
+part-3
+rotate: false
+xy: 2, 304
+size: 41, 95
+orig: 41, 95
+offset: 0, 0
+index: -1
+part-5
+rotate: false
+xy: 47, 304
+size: 41, 95
+orig: 41, 95
+offset: 0, 0
+index: -1
+part-6
+rotate: false
+xy: 92, 304
+size: 49, 93
+orig: 49, 93
+offset: 0, 0
+index: -1
+part-9
+rotate: false
+xy: 2, 401
+size: 49, 93
+orig: 49, 93
+offset: 0, 0
+index: -1
+part-10
+rotate: false
+xy: 55, 401
+size: 43, 89
+orig: 43, 89
+offset: 0, 0
+index: -1
+part-7
+rotate: false
+xy: 102, 401
+size: 43, 89
+orig: 43, 89
+offset: 0, 0
+index: -1
+part-2
+rotate: false
+xy: 2, 496
+size: 39, 85
+orig: 39, 85
+offset: 0, 0
+index: -1
+part-4
+rotate: false
+xy: 45, 496
+size: 39, 85
+orig: 39, 85
+offset: 0, 0
+index: -1
+part-11
+rotate: false
+xy: 88, 496
+size: 77, 49
+orig: 77, 49
+offset: 0, 0
+index: -1
+part-8
+rotate: false
+xy: 2, 583
+size: 77, 49
+orig: 77, 49
+offset: 0, 0
+index: -1

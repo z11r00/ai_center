@@ -1,0 +1,153 @@
+{
+  "sourceSize": {
+    "w": 1320,
+    "h": 980
+  },
+  "baseDir": "D:/set-soft/03_dev/phpstudy_pro/WWW/05_mine/ai_center/roam/assets/robot/cut/cut2",
+  "parts": [
+    {
+      "id": 0,
+      "name": "part-0",
+      "file": "part-0.png",
+      "width": 165,
+      "height": 135,
+      "x": 418,
+      "y": 122,
+      "centroidX": 500,
+      "centroidY": 187,
+      "area": 18697
+    },
+    {
+      "id": 1,
+      "name": "part-1",
+      "file": "part-1.png",
+      "width": 149,
+      "height": 161,
+      "x": 116,
+      "y": 82,
+      "centroidX": 190,
+      "centroidY": 185,
+      "area": 14385
+    },
+    {
+      "id": 2,
+      "name": "part-2",
+      "file": "part-2.png",
+      "width": 39,
+      "height": 85,
+      "x": 791,
+      "y": 108,
+      "centroidX": 810,
+      "centroidY": 150,
+      "area": 3131
+    },
+    {
+      "id": 3,
+      "name": "part-3",
+      "file": "part-3.png",
+      "width": 41,
+      "height": 95,
+      "x": 790,
+      "y": 252,
+      "centroidX": 810,
+      "centroidY": 301,
+      "area": 3321
+    },
+    {
+      "id": 4,
+      "name": "part-4",
+      "file": "part-4.png",
+      "width": 39,
+      "height": 85,
+      "x": 1101,
+      "y": 108,
+      "centroidX": 1120,
+      "centroidY": 150,
+      "area": 3131
+    },
+    {
+      "id": 5,
+      "name": "part-5",
+      "file": "part-5.png",
+      "width": 41,
+      "height": 95,
+      "x": 1100,
+      "y": 252,
+      "centroidX": 1120,
+      "centroidY": 301,
+      "area": 3321
+    },
+    {
+      "id": 6,
+      "name": "part-6",
+      "file": "part-6.png",
+      "width": 49,
+      "height": 93,
+      "x": 166,
+      "y": 444,
+      "centroidX": 190,
+      "centroidY": 490,
+      "area": 4345
+    },
+    {
+      "id": 7,
+      "name": "part-7",
+      "file": "part-7.png",
+      "width": 43,
+      "height": 89,
+      "x": 479,
+      "y": 446,
+      "centroidX": 500,
+      "centroidY": 490,
+      "area": 3667
+    },
+    {
+      "id": 8,
+      "name": "part-8",
+      "file": "part-8.png",
+      "width": 77,
+      "height": 49,
+      "x": 772,
+      "y": 470,
+      "centroidX": 810,
+      "centroidY": 495,
+      "area": 3389
+    },
+    {
+      "id": 9,
+      "name": "part-9",
+      "file": "part-9.png",
+      "width": 49,
+      "height": 93,
+      "x": 1096,
+      "y": 444,
+      "centroidX": 1120,
+      "centroidY": 490,
+      "area": 4345
+    },
+    {
+      "id": 10,
+      "name": "part-10",
+      "file": "part-10.png",
+      "width": 43,
+      "height": 89,
+      "x": 169,
+      "y": 736,
+      "centroidX": 190,
+      "centroidY": 780,
+      "area": 3667
+    },
+    {
+      "id": 11,
+      "name": "part-11",
+      "file": "part-11.png",
+      "width": 77,
+      "height": 49,
+      "x": 462,
+      "y": 760,
+      "centroidX": 500,
+      "centroidY": 785,
+      "area": 3389
+    }
+  ]
+}
